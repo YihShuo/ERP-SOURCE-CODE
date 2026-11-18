@@ -128,6 +128,7 @@ type
     procedure qry_DRAfterOpen(DataSet: TDataSet);
     procedure OpenReportLab1Click(Sender: TObject);
     procedure DownloadReportLab1Click(Sender: TObject);
+    procedure qry_DRQC_CheckChange(Sender: TField);
   private
     QCN723_ISO:String;
     { Private declarations }
@@ -801,6 +802,16 @@ begin
     ShowMessage('Download file OK')
   else
     ShowMessage('Download file error');
+end;
+
+procedure TDailyReport.qry_DRQC_CheckChange(Sender: TField);
+begin
+  if (Trim(Sender.AsString) <> '') and
+     (qry_DR.FieldByName('SampleSent').Value = 0) and
+     (qry_DR.CachedUpdates) then
+  begin
+    qry_DR.FieldByName('Final_Status').AsString := qry_DR.FieldByName('QC_Check').AsString;
+  end;
 end;
 
 end.

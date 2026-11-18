@@ -7744,6 +7744,7 @@ object DailyReport: TDailyReport
     end
     object qry_DRQC_Check: TStringField
       FieldName = 'QC_Check'
+      OnChange = qry_DRQC_CheckChange
       FixedChar = True
       Size = 10
     end
@@ -7866,6 +7867,7 @@ object DailyReport: TDailyReport
       ',QC_UserID=:QC_UserID'
       ',Settlement=:Settlement'
       ',Remark=:Remark'
+      ',Final_Status = :Final_Status'
       'WHERE No_ID=:No_ID')
     Left = 280
     Top = 340

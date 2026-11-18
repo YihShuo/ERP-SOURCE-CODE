@@ -138,13 +138,12 @@ begin
         QDelCarton.SQL.Add('DELETE FROM ShippingPlanCarton');
         QDelCarton.SQL.Add('WHERE RY = ''' + Query1.FieldByName('RY').AsString + '''');
         QDelCarton.SQL.Add('AND CAST(Date AS date) = CAST(''' + FormatDateTime('yyyy/MM/dd', Query1.FieldByName('Date').AsDateTime) + ''' AS date)');
-        {QDelCarton.SQL.Add('AND Container = ''' + Query2.FieldByName('Container').AsString + '''');
-        QDelCarton.SQL.Add('AND PlateID = ''' + Query1.FieldByName('PlateID').AsString + '''');}
+        QDelCarton.SQL.Add('AND Container = ''' + Query1.FieldByName('Container').AsString + '''');
 
-        if Query1.FieldByName('Con_No').IsNull then
+        {if Query1.FieldByName('Con_No').IsNull then
           QDelCarton.SQL.Add('AND Con_No = '''' ')
         else
-          QDelCarton.SQL.Add('AND Con_No = ''' + Query1.FieldByName('Con_No').AsString + ''' ');
+          QDelCarton.SQL.Add('AND Con_No = ''' + Query1.FieldByName('Con_No').AsString + ''' ');}
 
         QDelCarton.ExecSQL;
 
@@ -256,13 +255,12 @@ begin
         QDelCarton.SQL.Add('DELETE FROM ShippingPlanCarton');
         QDelCarton.SQL.Add('WHERE RY = ''' + Query1.FieldByName('RY').AsString + '''');
         QDelCarton.SQL.Add('AND CAST(Date AS date) = CAST(''' + FormatDateTime('yyyy/MM/dd', Query1.FieldByName('Date').AsDateTime) + ''' AS date)');
-        {QDelCarton.SQL.Add('AND Container = ''' + Query2.FieldByName('Container').AsString + '''');
-        QDelCarton.SQL.Add('AND PlateID = ''' + Query1.FieldByName('PlateID').AsString + '''');}
+        QDelCarton.SQL.Add('AND Container = ''' + Query1.FieldByName('Container').AsString + '''');
 
-        if Query1.FieldByName('Con_No').IsNull then
+        {if Query1.FieldByName('Con_No').IsNull then
           QDelCarton.SQL.Add('AND Con_No = '''' ')
         else
-          QDelCarton.SQL.Add('AND Con_No = ''' + Query1.FieldByName('Con_No').AsString + ''' ');
+          QDelCarton.SQL.Add('AND Con_No = ''' + Query1.FieldByName('Con_No').AsString + ''' ');}
 
         QDelCarton.ExecSQL;
 
@@ -391,7 +389,7 @@ begin
     SQL.Add('LEFT JOIN DDZL ON DDZL.DDBH = SP.RY');
     SQL.Add('LEFT JOIN XXZL ON XXZL.XieXing = DDZL.XieXing AND XXZL.SheHao = DDZL.SheHao');
     SQL.Add('LEFT JOIN LBZLS ON LBZLS.LBDH = DDZL.DEST AND LBZLS.LB = ''13''');
-    SQL.Add('WHERE SP.Date = :Date AND SP.Container = :Container AND SP.Seq BETWEEN :MinSeq AND :MaxSeq AND SP.GSBH = ''' + main.Edit2.Text + '''');
+    SQL.Add('WHERE SP.Country = :Country AND SP.Date = :Date AND SP.Container = :Container AND SP.Seq BETWEEN :MinSeq AND :MaxSeq AND SP.GSBH = ''' + main.Edit2.Text + '''');
     SQL.Add('ORDER BY SP.Date, SP.Seq');
     Active := true;
   end;
@@ -730,10 +728,11 @@ begin
       SQL.Clear;
       SQL.Add('UPDATE ShippingPlan SET Seq = SP.NewSeq');
       SQL.Add('FROM (');
-      SQL.Add('  SELECT Date, Container, Seq, Building, RY, ROW_NUMBER() OVER(PARTITION BY Date ORDER BY UserDate, Seq) AS NewSeq FROM ShippingPlan');
-      SQL.Add('  WHERE Date BETWEEN ''' + FormatDateTime('yyyy/MM/dd', MinDate) + ''' AND ''' + FormatDateTime('yyyy/MM/dd', MaxDate) + ''' AND GSBH = ''' + main.Edit2.Text + '''');
+      //SQL.Add('  SELECT Date, Container, Seq, Building, RY, ROW_NUMBER() OVER(PARTITION BY Date ORDER BY UserDate, Seq) AS NewSeq FROM ShippingPlan');
+      SQL.Add('  SELECT Date, Container, Seq, Building, RY, ROW_NUMBER() OVER(ORDER BY Date, Country, Seq) AS NewSeq FROM ShippingPlan');
+      SQL.Add('  WHERE CAST(Date AS date) BETWEEN ''' + FormatDateTime('yyyy/MM/dd', MinDate) + ''' AND ''' + FormatDateTime('yyyy/MM/dd', MaxDate) + ''' AND GSBH = ''' + main.Edit2.Text + '''');
       SQL.Add(') AS SP');
-      SQL.Add('WHERE ShippingPlan.Date = SP.Date AND ShippingPlan.Container = SP.Container AND ShippingPlan.Seq = SP.Seq AND ShippingPlan.Building = SP.Building AND ShippingPlan.RY = SP.RY');
+      SQL.Add('WHERE CAST(ShippingPlan.Date AS date) = CAST(SP.Date AS date) AND ShippingPlan.Container = SP.Container AND ShippingPlan.Seq = SP.Seq AND ShippingPlan.Building = SP.Building AND ShippingPlan.RY = SP.RY');
       ExecSQL;
     end;
 
@@ -976,7 +975,8 @@ begin
       SQL.Clear;
       SQL.Add('UPDATE ShippingPlan SET Seq = SP.NewSeq');
       SQL.Add('FROM (');
-      SQL.Add('  SELECT Date, Container, Seq, Building, RY, ROW_NUMBER() OVER(PARTITION BY Date ORDER BY UserDate, Seq) AS NewSeq FROM ShippingPlan');
+      //SQL.Add('  SELECT Date, Container, Seq, Building, RY, ROW_NUMBER() OVER(PARTITION BY Date ORDER BY UserDate, Seq) AS NewSeq FROM ShippingPlan');
+      SQL.Add('  SELECT Date, Container, Seq, Building, RY, ROW_NUMBER() OVER(ORDER BY Date, Country, Seq) AS NewSeq FROM ShippingPlan');
       SQL.Add('  WHERE Date = ''' + FormatDateTime('yyyy/MM/dd', Query2.FieldByName('Date').AsDateTime) + ''' AND GSBH = ''' + main.Edit2.Text + '''');
       SQL.Add(') AS SP');
       SQL.Add('WHERE ShippingPlan.Date = SP.Date AND ShippingPlan.Container = SP.Container AND ShippingPlan.Seq = SP.Seq AND ShippingPlan.Building = SP.Building AND ShippingPlan.RY = SP.RY');
@@ -994,9 +994,15 @@ end;
 procedure TWeeklyShippingPlan.PopupMenu1Popup(Sender: TObject);
 begin
   if (Query2.Active) AND (Query2.FieldByName('Container').AsString <> '') then
-    Delete1.Visible := true
+  begin
+    Delete1.Visible := true;
+    DeleteDate1.Visible := true
+  end
   else
+  begin
     Delete1.Visible := false;
+    DeleteDate1.Visible := false;
+  end;
 end;
 
 //xu hinh anh .

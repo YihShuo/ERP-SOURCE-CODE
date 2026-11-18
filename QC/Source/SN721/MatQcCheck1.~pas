@@ -179,6 +179,7 @@ type
     btConfirm: TButton;
     ckUnCheck: TCheckBox;
     ckUnconfirmed: TCheckBox;
+    qry_QcReturn_Date: TDateTimeField;
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure FormDestroy(Sender: TObject);
     procedure Button1Click(Sender: TObject);
@@ -292,7 +293,7 @@ begin
       SQL.Add('       mc.QC_Reason,mc.Per_Defect,mc.QC_FinishDate,mc.Settlement,mc.File_Name,mc.QC_Date,mc.QC_USERID,');
       SQL.Add('       mc.Lab_Check,mc.Lab_Reason,mc.Lab_Num,mc.Lab_Result,mc.DefectName,mc.Lab_FinishDate,mc.Lab_PDM_ID,mc.PDM_File_Name,mc.File_Name_Lab,mc.Comparision,');
       SQL.Add('       mc.Lab_DateRemark,mc.Lab_ConfirmDate,mc.Lab_UserID,mc.Lab_Date,mc.Final_Remark,mc.Final_Status,mc.UserDate,mc.UserID,mc.YN,      ');
-      SQL.Add('       clzl.YWPM as MaterialName,ZSZL.ZSYWJC as SupplierName,clzl.DWBH,ZSZL.ZSYWJC,mc.ManagerCheck,mc.ManagerID,mc.ManagerCFMDate, mc.MaterialTestDate, mc.QC_Method, mc.UninspectedMaterials ');
+      SQL.Add('       clzl.YWPM as MaterialName,ZSZL.ZSYWJC as SupplierName,clzl.DWBH,ZSZL.ZSYWJC,mc.ManagerCheck,mc.ManagerID,mc.ManagerCFMDate, mc.MaterialTestDate, mc.QC_Method, mc.UninspectedMaterials, mc.Return_Date ');
       sql.Add('from MaterialQCcheck mc');
       sql.Add('left join clzl on clzl.CLDH = mc.CLBH');
       sql.Add('left Join ZSZL on ZSZL.ZSDH =mc.ZSBH');
@@ -359,7 +360,7 @@ begin
       SQL.Add('       mc.QC_Check,mc.RandomQty,mc.DefectQty,mc.QC_Reason,mc.Per_Defect,mc.QC_FinishDate,mc.Settlement,mc.File_Name,mc.QC_Date,mc.QC_USERID,');
       SQL.Add('       mc.Lab_Check,mc.Lab_Reason,mc.Lab_Num,mc.Lab_Result,mc.DefectName,mc.Lab_FinishDate,mc.Lab_PDM_ID,mc.PDM_File_Name,mc.File_Name_Lab,mc.Comparision,');
       SQL.Add('       mc.Lab_DateRemark,mc.Lab_ConfirmDate,mc.Lab_UserID,mc.Lab_Date,mc.Final_Remark,mc.Final_Status,mc.UserDate,mc.UserID,mc.YN, mc.MaterialTestDate, ');
-      SQL.Add('       clzl.YWPM,ZSZL.ZSYWJC,clzl.DWBH,ZSZL.ZSYWJC,mc.ManagerCheck,mc.ManagerID,mc.ManagerCFMDate, Leather_GradePX.DefectQty, mc.QC_Method, mc.UninspectedMaterials ');
+      SQL.Add('       clzl.YWPM,ZSZL.ZSYWJC,clzl.DWBH,ZSZL.ZSYWJC,mc.ManagerCheck,mc.ManagerID,mc.ManagerCFMDate, Leather_GradePX.DefectQty, mc.QC_Method, mc.UninspectedMaterials, mc.Return_Date ');
       sql.Add('order by mc.Userdate desc,mc.CLBH,LB asc');
       //funcObj.WriteErrorLog(sql.Text);
       active := true;
@@ -1100,8 +1101,7 @@ begin
   DBGridDetail.FieldColumns['Lab_Result'].Visible := not chkLab.Checked;
   DBGridDetail.FieldColumns['Comparision'].Visible := not chkLab.Checked;
   DBGridDetail.FieldColumns['Lab_ConfirmDate'].Visible := not chkLab.Checked;
-  DBGridDetail.FieldColumns['Lab_DateRemark'].Visible := not chkLab.Checked;
-
+  //DBGridDetail.FieldColumns['Lab_DateRemark'].Visible := not chkLab.Checked;
 end;
 
 procedure TMatQcCheck.qry_QcRYGetText(Sender: TField; var Text: string;
@@ -1118,6 +1118,11 @@ end;
 
 procedure TMatQcCheck.btn_FinalClick(Sender: TObject);
 begin
+  if Trunc(DTP1.Date) > Trunc(DTP2.Date) then
+  begin
+    ShowMessage('Invalid date range!');
+    Exit;
+  end;
   //update Final status
   {20151102 ruler note
   1. QC_check=null then Final_Status = null
@@ -1139,7 +1144,9 @@ begin
            (3) Settlement=""  then Final_Status = ""
 
   }
-  with Query1 do
+
+  //code truoc khi sua
+  {with Query1 do
   begin
     active := false;
     sql.Clear;
@@ -1170,6 +1177,78 @@ begin
         formatdatetime('yyyy/MM/dd', DTP2.date) + '''');
     end;
     execsql;
+  end;}
+
+  with Query1 do
+  begin
+    Active := False;
+    SQL.Clear;
+
+    SQL.Add('UPDATE MaterialQCcheck');
+    SQL.Add('SET Final_Status =');
+    SQL.Add('    CASE');
+    SQL.Add('        WHEN ISNULL(QC_check, '''') = '''' THEN NULL');
+
+    SQL.Add('        WHEN Tracking = ''1'' THEN');
+    SQL.Add('            CASE');
+
+    // QC Pass
+    SQL.Add('                WHEN QC_check = ''Pass'' THEN');
+    SQL.Add('                    CASE');
+    SQL.Add('                        WHEN Lab_Check = ''Pass''');
+    SQL.Add('                             OR Lab_Result = ''Go to Production'' THEN ''Pass''');
+
+    SQL.Add('                        WHEN ISNULL(Lab_Check, '''') = ''''');
+    SQL.Add('                             OR ISNULL(Lab_Result, '''') = ''''');
+    SQL.Add('                             OR Lab_Result = ''Waiting for Purchasing'' THEN NULL');
+
+    SQL.Add('                        ELSE ''Fail''');
+    SQL.Add('                    END');
+
+    // QC Fail
+    SQL.Add('                WHEN QC_check = ''Fail'' THEN');
+    SQL.Add('                    CASE');
+    SQL.Add('                        WHEN Settlement = ''Released'' THEN');
+    SQL.Add('                            CASE');
+    SQL.Add('                                WHEN Lab_Check = ''Pass''');
+    SQL.Add('                                     OR Lab_Result = ''Go to Production'' THEN ''Pass''');
+
+    SQL.Add('                                WHEN Lab_Check = ''Fail''');
+    SQL.Add('                                     AND Lab_Result = ''Return'' THEN ''Fail''');
+
+    SQL.Add('                                ELSE NULL');
+    SQL.Add('                            END');
+
+    SQL.Add('                        WHEN Settlement = ''Rejected'' THEN ''Fail''');
+    SQL.Add('                        ELSE NULL');
+    SQL.Add('                    END');
+
+    SQL.Add('                ELSE NULL');
+    SQL.Add('            END');
+
+    // Tracking <> 1
+    SQL.Add('        ELSE');
+    SQL.Add('            CASE');
+    SQL.Add('                WHEN QC_check = ''Pass'' THEN ''Pass''');
+    SQL.Add('                WHEN Settlement = ''Released'' THEN ''Pass''');
+    SQL.Add('                WHEN Settlement = ''Rejected'' THEN ''Fail''');
+    SQL.Add('                ELSE NULL');
+    SQL.Add('            END');
+
+    SQL.Add('    END');
+
+    SQL.Add('WHERE ISNULL(SampleSent, '''') = ''1'' ');
+
+    if chk1.Checked then
+    begin
+      SQL.Add('  AND DateInput >= ''' +
+        FormatDateTime('yyyymmdd', DTP1.Date) + '''');
+
+      SQL.Add('  AND DateInput < ''' +
+        FormatDateTime('yyyymmdd', DTP2.Date + 1) + '''');
+    end;
+
+    ExecSQL;
   end;
 end;
 

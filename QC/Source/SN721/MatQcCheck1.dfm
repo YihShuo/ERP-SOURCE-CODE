@@ -1253,6 +1253,15 @@ object MatQcCheck: TMatQcCheck
           item
             Color = clMoneyGreen
             EditButtons = <>
+            FieldName = 'Return_Date'
+            Footers = <>
+            Title.Caption = 'QC Inspection|Return Date'
+            Title.Color = clMoneyGreen
+            Width = 75
+          end
+          item
+            Color = clMoneyGreen
+            EditButtons = <>
             FieldName = 'File_Name'
             Footers = <>
             ReadOnly = True
@@ -1450,6 +1459,7 @@ object MatQcCheck: TMatQcCheck
             Title.Font.Height = -15
             Title.Font.Name = 'MS Sans Serif'
             Title.Font.Style = []
+            Visible = False
             Width = 62
           end
           item
@@ -2055,7 +2065,8 @@ object MatQcCheck: TMatQcCheck
       'ManagerID=:ManagerID, '
       'ManagerCFMDate=:ManagerCFMDate,'
       'QC_Method=:QC_Method,'
-      'UninspectedMaterials =:UninspectedMaterials'
+      'UninspectedMaterials =:UninspectedMaterials,'
+      'Return_Date = :Return_Date'
       'where No_ID=:No_ID')
     InsertSQL.Strings = (
       'INSERT INTO MaterialQCcheck '
@@ -2066,7 +2077,7 @@ object MatQcCheck: TMatQcCheck
       
         ',SampleSent,ManagerCheck,ManagerID,ManagerCFMDate,QC_Method, Uni' +
         'nspectedMaterials, QC_Check,Final_Status,'
-      'QC_Date, QC_UserID)'
+      'QC_Date, QC_UserID, Return_Date)'
       
         'VALUES (:No_ID,:GSBH,:CLBH,:CGNO,:DateInput,:LB,:ZSBH,:RY,:Artic' +
         'le'
@@ -2076,7 +2087,7 @@ object MatQcCheck: TMatQcCheck
       
         ',:SampleSent, :ManagerCheck,:ManagerID,:ManagerCFMDate,:QC_Metho' +
         'd, :UninspectedMaterials,:QC_Check,:Final_Status,'
-      ':QC_Date, :QC_UserID)')
+      ':QC_Date, :QC_UserID, :Return_Date)')
     DeleteSQL.Strings = (
       'delete from MaterialQCcheck '
       'where NO_ID=:old_NO_ID')
@@ -2142,7 +2153,7 @@ object MatQcCheck: TMatQcCheck
       
         '       clzl.YWPM as MaterialName,ZSZL.ZSYWJC as SupplierName,clz' +
         'l.DWBH,ZSZL.ZSYWJC, mc.MaterialTestDate, mc.QC_Method, mc.Uninsp' +
-        'ectedMaterials'
+        'ectedMaterials, mc.Return_Date'
       'from MaterialQCcheck mc'
       'left join clzl on clzl.CLDH = mc.CLBH'
       'left Join ZSZL on ZSZL.ZSDH =mc.ZSBH'
@@ -2406,6 +2417,9 @@ object MatQcCheck: TMatQcCheck
     end
     object qry_QcUninspectedMaterials: TBooleanField
       FieldName = 'UninspectedMaterials'
+    end
+    object qry_QcReturn_Date: TDateTimeField
+      FieldName = 'Return_Date'
     end
   end
   object qry_App: TQuery

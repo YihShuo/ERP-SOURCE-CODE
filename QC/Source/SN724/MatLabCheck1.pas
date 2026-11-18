@@ -161,6 +161,7 @@ type
     chkpass: TCheckBox;
     chkFail: TCheckBox;
     ckSettle: TCheckBox;
+    Q_UpFile: TQuery;
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure FormDestroy(Sender: TObject);
     procedure Button1Click(Sender: TObject);
@@ -351,6 +352,7 @@ begin
         if ReportIDEdit.Text<>'' then
             sql.Add('   and mc.Lab_PDM_ID like ''%'+ReportIDEdit.Text+'%'' ');
         sql.Add('order by mc.Userdate desc,mc.CLBH,LB asc');
+        //sql.Add('order by mc.No_ID ');
         sql.Add('select * from #Material');
         //funcobj.WriteErrorLog(sql.Text);
         active:=true;
@@ -889,7 +891,16 @@ begin
       Active := False;
       SQL.Clear;
       SQL.Add('UPDATE MaterialQCCheck SET File_Name_Lab = NULL');
-      SQL.Add('WHERE No_ID = ' + qry_Qc.FieldByName('NO_ID').AsString);
+      SQL.Add('WHERE File_Name_Lab = ' + qry_Qc.FieldByName('File_Name_Lab').AsString);
+      ExecSQL;
+    end;
+
+    with Q_UpFile do
+    begin
+      Active := False;
+      SQL.Clear;
+      SQL.Add('INSERT INTO BDelRec VALUES');
+      SQL.Add('(''MaterialQCcheck'', ''LabDeleteFile_N724'', '''+qry_Qc.FieldByName('No_ID').AsString+''','''+main.edit1.text+''','''+main.edit1.text+''',GETDATE())');
       ExecSQL;
     end;
 
@@ -1538,7 +1549,11 @@ begin
         if PO='' then PO:=FieldByName('CLBH').AsString;
         if PO=FieldByName('CLBH').AsString then
         begin
-          if DBGridDetail.SelectedField.FieldName='Lab_FinishDate' then FieldByName('Lab_FinishDate').Value:=FDate;
+          if DBGridDetail.SelectedField.FieldName='Lab_FinishDate' then
+          begin
+            FieldByName('Lab_FinishDate').Value:=FDate;
+            FieldByName('Lab_ConfirmDate').AsDateTime := Date;
+          end
         end;
         Next;
       end;
@@ -1572,7 +1587,11 @@ begin
         if PO='' then PO:=FieldByName('CLBH').AsString;
         if PO=FieldByName('CLBH').AsString then
         begin
-          if DBGridDetail.SelectedField.FieldName='Lab_Check' then FieldByName('Lab_Check').Value:=Check;
+          if DBGridDetail.SelectedField.FieldName='Lab_Check' then
+          begin
+            FieldByName('Lab_Check').Value:=Check;
+            FieldByName('Lab_ConfirmDate').AsDateTime := Date;
+          end
         end;
         Next;
       end;
@@ -1614,7 +1633,7 @@ begin
   begin
     Active:=false;
     SQL.Clear;
-    SQL.Add('Update MaterialQCcheck set Lab_FinishDate='''+FormatDateTime('YYYY/MM/DD',FinishDT.Date)+''',Lab_Check=''Pass'',Lab_Date=Getdate(),Lab_UserID='''+main.edit1.text+''' where NO_ID='+qry_Qc.FieldByName('No_ID').AsString+' ');
+    SQL.Add('Update MaterialQCcheck set Lab_FinishDate='''+FormatDateTime('YYYY/MM/DD',FinishDT.Date)+''',Lab_Check=''Pass'',Lab_ConfirmDate=convert(varchar(10),GETDATE(),120),Lab_Date=Getdate(),Lab_UserID='''+main.edit1.text+''' where NO_ID='+qry_Qc.FieldByName('No_ID').AsString+' ');
     ExecSQL();
   end;
   qry_Qc.Active:=FALSE;
@@ -1638,7 +1657,7 @@ begin
   begin
     Active:=false;
     SQL.Clear;
-    SQL.Add('Update MaterialQCcheck set Lab_FinishDate='''+FormatDateTime('YYYY/MM/DD',FinishDT.Date)+''',Lab_Check=''Fail'',Lab_Date=Getdate(),Lab_UserID='''+main.edit1.text+''' where NO_ID='+qry_Qc.FieldByName('No_ID').AsString+' ');
+    SQL.Add('Update MaterialQCcheck set Lab_FinishDate='''+FormatDateTime('YYYY/MM/DD',FinishDT.Date)+''',Lab_Check=''Fail'',Lab_ConfirmDate=convert(varchar(10),GETDATE(),120),Lab_Date=Getdate(),Lab_UserID='''+main.edit1.text+''' where NO_ID='+qry_Qc.FieldByName('No_ID').AsString+' ');
     ExecSQL();
   end;
   qry_Qc.Active:=FALSE;
@@ -1757,6 +1776,15 @@ begin
       ExecSQL;
     end;
 
+    with Q_UpFile do
+    begin
+      Active := False;
+      SQL.Clear;
+      SQL.Add('INSERT INTO BDelRec VALUES');
+      SQL.Add('(''MaterialQCcheck'', ''LabUpFile_N724'', '''+qry_Qc.FieldByName('No_ID').AsString+''','''+main.edit1.text+''','''+main.edit1.text+''',GETDATE())');
+      ExecSQL;
+    end;
+
     qry_Qc.Active := False;
     qry_Qc.Active := True;
 
@@ -1806,6 +1834,15 @@ begin
       SQL.Add('UPDATE MaterialQCCheck');
       SQL.Add('SET File_Name_Lab = ''' + SaveFN + '''');
       SQL.Add('WHERE Lab_PDM_ID = ''' + qry_Qc.FieldByName('Lab_PDM_ID').AsString + ''' ');
+      ExecSQL;
+    end;
+
+    with Q_UpFile do
+    begin
+      Active := False;
+      SQL.Clear;
+      SQL.Add('INSERT INTO BDelRec VALUES');
+      SQL.Add('(''MaterialQCcheck'', ''LabUpFile_N724'', '''+qry_Qc.FieldByName('Lab_PDM_ID').AsString+''','''+main.edit1.text+''','''+main.edit1.text+''',GETDATE())');
       ExecSQL;
     end;
 

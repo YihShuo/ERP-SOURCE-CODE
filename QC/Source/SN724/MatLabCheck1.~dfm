@@ -1,6 +1,6 @@
 object MatLabCheck: TMatLabCheck
-  Left = 315
-  Top = 120
+  Left = 270
+  Top = 206
   Width = 1380
   Height = 665
   Caption = 'MatLabCheck'
@@ -2059,5 +2059,10 @@ object MatLabCheck: TMatLabCheck
         Name = 'No_ID'
         ParamType = ptUnknown
       end>
+  end
+  object Q_UpFile: TQuery
+    DatabaseName = 'DB'
+    Left = 336
+    Top = 216
   end
 end
