@@ -634,6 +634,7 @@ object MaterialDeduction: TMaterialDeduction
         TitleFont.Style = []
         UseMultiTitle = True
         VTitleMargin = 0
+        OnColExit = DBGridDetailColExit
         OnGetCellParams = DBGridDetailGetCellParams
         OnKeyPress = DBGridDetailKeyPress
         Columns = <
@@ -1408,5 +1409,10 @@ object MaterialDeduction: TMaterialDeduction
     DatabaseName = 'DB'
     Left = 324
     Top = 350
+  end
+  object QTemp: TQuery
+    DatabaseName = 'DB'
+    Left = 404
+    Top = 278
   end
 end

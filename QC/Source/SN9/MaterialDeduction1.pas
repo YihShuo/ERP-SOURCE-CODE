@@ -102,6 +102,7 @@ type
     qry_QcSCFID: TStringField;
     qry_QcSCFDate: TDateTimeField;
     cbPDF: TCheckBox;
+    QTemp: TQuery;
     procedure btnmodifyClick(Sender: TObject);
     procedure btnsaveClick(Sender: TObject);
     function GetUsernameByID(const AID: string): string;
@@ -139,6 +140,7 @@ type
       ACol: Integer;
       UseUserName: Boolean
     );
+    procedure DBGridDetailColExit(Sender: TObject);
   private
     { Private declarations }
   public
@@ -147,6 +149,7 @@ type
 
 var
   MaterialDeduction: TMaterialDeduction;
+  FEditButtonClicked: Boolean;
 
 implementation
 
@@ -415,6 +418,7 @@ begin
     qry_Qc.active:=true;
     btnsave.enabled:=false;
     btncancel.enabled:=false;
+    FEditButtonClicked := False;
   except
    Messagedlg('Have wrong, can not save data!',mtwarning,[mbyes],0);
   end;
@@ -479,7 +483,7 @@ begin
     if edtRy.Text <> '' then
       SQL.Add('AND RY like '''+Trim(edtRy.Text)+'%'' ');
     if ckDateInput.Checked then
-      SQL.Add('AND DateInput >= ''' + FormatDateTime('yyyy-MM-dd', DTP1.Date) + ''' AND DateInput <= ''' + FormatDateTime('yyyy-MM-dd', DTP1.Date) + '''');
+      SQL.Add('AND DateInput >= ''' + FormatDateTime('yyyy-MM-dd', DTP1.Date) + ''' AND DateInput <= ''' + FormatDateTime('yyyy-MM-dd', DTP2.Date) + '''');
     Open;
 
   end;
@@ -529,6 +533,7 @@ begin
     RequestLive := false;
     btnsave.Enabled := false;
     btncancel.Enabled := false;
+    FEditButtonClicked := False;
   end;
 end;
 
@@ -687,6 +692,7 @@ end;
 procedure TMaterialDeduction.DBGridDetailColumns2EditButtonClick(
   Sender: TObject; var Handled: Boolean);
 begin
+  FEditButtonClicked := True;
   if RYDetail <> nil then
     RYDetail.show
   else
@@ -872,6 +878,32 @@ begin
   Workbook := Unassigned;
   Worksheet := Unassigned;
 
+end;
+
+procedure TMaterialDeduction.DBGridDetailColExit(Sender: TObject);
+begin
+  if FEditButtonClicked then
+  begin
+    FEditButtonClicked := False;
+    Exit;
+  end;
+  
+  if (DBGridDetail.SelectedField.FieldName = 'CLBH') and qry_Qc.CachedUpdates then
+  begin
+    with QTemp do
+    begin
+      SQL.Clear;
+      Close;
+      SQL.Add('SELECT zszl.zsdh, ywpm, zsywjc');
+      SQL.Add('FROM   clzl');
+      SQL.Add('left join zszl on zszl.zsdh = clzl.ZSDH');
+      SQL.Add('where cldh = '''+qry_Qc.FieldByName('CLBH').AsString+''' ');
+      Open;
+    end;
+    qry_Qc.FieldByName('ZSBH').Value := QTemp.FieldByName('zsdh').AsString;
+    {qry_Qc.FieldByName('zsywjc').Value := QTemp.FieldByName('zsywjc').AsString;
+    qry_Qc.FieldByName('ywpm').Value := QTemp.FieldByName('ywpm').AsString;}
+  end;
 end;
 
 end.

@@ -315,7 +315,7 @@ object StockIn_BC: TStockIn_BC
     Top = 193
     Width = 1656
     Height = 337
-    ActivePage = TabSheet3
+    ActivePage = TabSheet2
     Align = alClient
     TabOrder = 1
     OnChange = PC1Change
@@ -2453,5 +2453,15 @@ object StockIn_BC: TStockIn_BC
       '  Carton_No = :OLD_Carton_No')
     Left = 281
     Top = 424
+  end
+  object QCheckKCLL: TQuery
+    DatabaseName = 'DB'
+    Left = 244
+    Top = 428
+  end
+  object QDel: TQuery
+    DatabaseName = 'DB'
+    Left = 324
+    Top = 396
   end
 end

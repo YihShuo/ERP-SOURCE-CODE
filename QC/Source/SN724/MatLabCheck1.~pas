@@ -891,7 +891,7 @@ begin
       Active := False;
       SQL.Clear;
       SQL.Add('UPDATE MaterialQCCheck SET File_Name_Lab = NULL');
-      SQL.Add('WHERE File_Name_Lab = ' + qry_Qc.FieldByName('File_Name_Lab').AsString);
+      SQL.Add('WHERE File_Name_Lab = ' + QuotedStr(qry_Qc.FieldByName('File_Name_Lab').AsString));
       ExecSQL;
     end;
 
@@ -1842,7 +1842,7 @@ begin
       Active := False;
       SQL.Clear;
       SQL.Add('INSERT INTO BDelRec VALUES');
-      SQL.Add('(''MaterialQCcheck'', ''LabUpFile_N724'', '''+qry_Qc.FieldByName('No_ID').AsString+''','''+main.edit1.text+''','''+main.edit1.text+''',GETDATE())');
+      SQL.Add('(''MaterialQCcheck'', ''LabUpFile_N724'', '''+qry_Qc.FieldByName('Lab_PDM_ID').AsString+''','''+main.edit1.text+''','''+main.edit1.text+''',GETDATE())');
       ExecSQL;
     end;
 

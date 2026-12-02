@@ -108,6 +108,7 @@ type
     Qry_rupdateRorL: TStringField;
     QKCLLSRorL: TStringField;
     QryCheck: TQuery;
+    QDel: TQuery;
     procedure BB1Click(Sender: TObject);
     procedure Button1Click(Sender: TObject);
     procedure BB2Click(Sender: TObject);
@@ -525,7 +526,7 @@ end;
 procedure TStockOut_BC.QKCLLAfterOpen(DataSet: TDataSet);
 begin
   BB2.Enabled := true;
-  BB3.Enabled := true;
+  //BB3.Enabled := true;
   BB4.Enabled := true;
 end;
 
@@ -655,13 +656,19 @@ end;
 
 procedure TStockOut_BC.BD3Click(Sender: TObject);
 begin
-  if QKCLL.FieldByName('CFMDate').Value <> null then begin
+  {if QKCLL.FieldByName('CFMDate').Value <> null then begin
     ShowMessage('Already Comfirm.');
     Exit;
   end;
   if (QKCLL.FieldByName('Status').AsString <> 'Not Submitted') then
   begin
     ShowMessage('[' + QKCLL.FieldByName('LLNO').AsString + '] has already been submitted. Execution denied.');
+    Exit;
+  end;}
+
+  if Trunc(QKCLL.FieldByName('USERDATE').AsDateTime) <> Date then
+  begin
+    ShowMessage('The USERDATE is not today, so deletion is not allowed.');
     Exit;
   end;
 
@@ -672,7 +679,8 @@ begin
     Edit;
     FieldByName('YN').Value := 0;
   end;
-
+  Qry_rupdate.RequestLive := true;
+  Qry_rupdate.CachedUpdates := true;
   BD5.Enabled := true;
   BD6.Enabled := true;
 end;
@@ -798,12 +806,12 @@ begin
                 QKCLL.FieldByName('CFMDate').AsDateTime) + ''' AND GSBH = ''' + main.Edit2.Text + '''');
               Active := true;
 
-              if (RecordCount > 0) then
+              {if (RecordCount > 0) then
               begin
                 ShowMessage('List No [' + QKCLL.FieldByName('LLNO').AsString + '] has been confirmed, execution denied.');
                 QKCLLS.Next;
                 Continue;
-              end;   
+              end;}
               Active := false;
               SQL.Clear;
               SQL.Add('SELECT Qty FROM KCLLS_BC WHERE LLNO = ''' + QKCLLS.FieldByName('LLNO').AsString + '''');
@@ -821,8 +829,24 @@ begin
 
               if (QKCLLS.FieldByName('YN').Value = 0) and (ReQtyUpCheck <= Qry_rupdate.FieldByName('Qty').value) then
               begin
+                with QDel do
+                begin
+                  Active := False;
+                  SQL.Clear;
+                  SQL.Add('INSERT INTO BDelRec VALUES');
+                  SQL.Add('(''KCLLS_BC'', ''DeleteExShoe_QCN37'', '''+
+                    QKCLLS.FieldByName('LLNO').AsString + '/' +
+                    QKCLLS.FieldByName('DDBH').AsString + '/' +
+                    QKCLLS.FieldByName('Size').AsString + '/' +
+                    QKCLLS.FieldByName('Grade').AsString + '/' +
+                    QKCLLS.FieldByName('RorL').AsString +
+                    ''','''+main.edit1.text+''','''+main.edit1.text+''',GETDATE())');
+                  ExecSQL;
+                end;
+
                 Qry_rupdate.Edit;
-                Qry_rupdate.FieldByName('RemainQty').value := ReQtyUp;
+                Qry_rupdate.FieldByName('RemainQty').value := ReQtyUpCheck;
+                updtsql2.Apply(ukModify);
                 UP_KCLLS.Apply(ukDelete);
               end
               else if (QKCLLS.FieldByName('Grade').AsString <> '') and (QKCLLS.FieldByName('DDBH').AsString <> '') and
@@ -863,6 +887,11 @@ begin
     QKCLLS.RequestLive := false;
     QKCLLS.Active := true;
 
+    Qry_rupdate.Close;
+    Qry_rupdate.CachedUpdates := false;
+    Qry_rupdate.RequestLive := false;
+    Qry_rupdate.Open;
+
     with QSearch do
     begin
       Active := false;
@@ -892,6 +921,14 @@ end;
 procedure TStockOut_BC.BD6Click(Sender: TObject);
 begin
   with QKCLLS do
+  begin
+    Active := false;
+    RequestLive := false;
+    CachedUpdates := false;
+    Active := true;
+  end;
+
+  with Qry_rupdate do
   begin
     Active := false;
     RequestLive := false;

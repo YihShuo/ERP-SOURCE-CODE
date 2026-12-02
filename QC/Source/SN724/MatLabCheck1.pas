@@ -891,7 +891,7 @@ begin
       Active := False;
       SQL.Clear;
       SQL.Add('UPDATE MaterialQCCheck SET File_Name_Lab = NULL');
-      SQL.Add('WHERE File_Name_Lab = ' + qry_Qc.FieldByName('File_Name_Lab').AsString);
+      SQL.Add('WHERE File_Name_Lab = ' + QuotedStr(qry_Qc.FieldByName('File_Name_Lab').AsString));
       ExecSQL;
     end;
 
@@ -1772,7 +1772,7 @@ begin
       SQL.Clear;
       SQL.Add('UPDATE MaterialQCCheck');
       SQL.Add('SET File_Name_Lab = ''' + SaveFN + '''');
-      SQL.Add('WHERE No_ID = ' + qry_Qc.FieldByName('NO_ID').AsString);
+      SQL.Add('WHERE No_ID = ' + QuotedStr(qry_Qc.FieldByName('NO_ID').AsString));
       ExecSQL;
     end;
 

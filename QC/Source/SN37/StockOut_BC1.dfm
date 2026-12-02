@@ -855,7 +855,6 @@ object StockOut_BC: TStockOut_BC
       Height = 49
       Hint = 'Delete one Record'
       Caption = 'Delete'
-      Enabled = False
       Font.Charset = ANSI_CHARSET
       Font.Color = clWindowText
       Font.Height = -13
@@ -1669,18 +1668,21 @@ object StockOut_BC: TStockOut_BC
     DatabaseName = 'DB'
     DataSource = DS2
     SQL.Strings = (
-      'select KCRKS_BC.RKNO,Grade,DDBH,Size,DefectID,KCBH,Carton_No'
-      ',Qty,ISNULL(RemainQty, Qty) as RemainQty,KCRK_BC.CFMDate, RorL'
+      
+        'select KCRKS_BC.RKNO,Grade,DDBH,KCRKS_BC.[Size],DefectID,KCBH,Ca' +
+        'rton_No'
+      
+        ',Qty,ISNULL(KCRKS_BC.RemainQty, KCRKS_BC.Qty) AS RemainQty,KCRK_' +
+        'BC.CFMDate, RorL'
       'from KCRKS_BC'
       'left join KCRK_BC on KCRK_BC.RKNO=KCRKS_BC.RKNO'
       'where KCRK_BC.CFMDate is not null'
       
         'and (KCRK_BC.flowflag not in ('#39'X'#39') or (KCRK_BC.flowflag is null)' +
         ')'
-      '--and ISNULL(RemainQty, Qty)>0'
       'and DDBH=:DDBH'
       'and Grade=:Grade'
-      'and Size=:Size'
+      'and KCRKS_BC.[Size] = :Size'
       'and KCBH=:KCBH '
       'and Carton_No=:Carton_No'
       'and DefectID=:DefectID'
@@ -1794,5 +1796,10 @@ object StockOut_BC: TStockOut_BC
     DatabaseName = 'DB'
     Left = 236
     Top = 296
+  end
+  object QDel: TQuery
+    DatabaseName = 'DB'
+    Left = 236
+    Top = 328
   end
 end
