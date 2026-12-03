@@ -1310,9 +1310,17 @@ end;
 
 procedure TStockIn_BC.DBGridEh3DblClick(Sender: TObject);
 begin
+
+  if (QKCRKS.RecordCount > 0) and
+  (QryPending.FieldByName('SCBH').AsString <> QKCRKS.FieldByName('DDBH').AsString) then
+  begin
+    ShowMessage('Different OrderNo, cannot be added.');
+    Exit;
+  end;
+
   if (DBGridEh3.SelectedField.FieldName = 'DepID') then
   begin
-    ED_DepID.Text:=QryPending.FieldByName('DepID').value;      
+    ED_DepID.Text:=QryPending.FieldByName('DepID').value;
     with QSearch do
     begin
       Active := false;

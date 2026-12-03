@@ -876,7 +876,7 @@ begin
               UP_KCRKS.Apply(ukDelete)
             end
             else
-              ShowMessage('Da xuat phieu, khong the xoa');
+              ShowMessage('The document has already been issued and cannot be deleted.');
           end
           else if (QKCRKS.FieldByName('Grade').AsString <> '') AND (QKCRKS.FieldByName('DDBH').AsString <> '') AND (QKCRKS.FieldByName('Size').AsString <> '')
                 AND (QKCRKS.FieldByName('DefectID').AsString <> '') AND (QKCRKS.FieldByName('Carton_No').AsString <> '') AND (QKCRKS.FieldByName('KCBH').AsString <> '')then
@@ -1310,9 +1310,20 @@ end;
 
 procedure TStockIn_BC.DBGridEh3DblClick(Sender: TObject);
 begin
+
+  if (QKCRKS.RecordCount > 0) then
+  begin
+    QKCRKS.First;
+    if (QryPending.FieldByName('SCBH').AsString <> QKCRKS.FieldByName('DDBH').AsString) then
+    begin
+      ShowMessage('Different DDBH, cannot be added.');
+      Exit;
+    end
+  end;
+
   if (DBGridEh3.SelectedField.FieldName = 'DepID') then
   begin
-    ED_DepID.Text:=QryPending.FieldByName('DepID').value;      
+    ED_DepID.Text:=QryPending.FieldByName('DepID').value;
     with QSearch do
     begin
       Active := false;

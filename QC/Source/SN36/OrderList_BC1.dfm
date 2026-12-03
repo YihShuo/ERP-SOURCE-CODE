@@ -35,6 +35,7 @@ object OrderList_BC: TOrderList_BC
       Top = 8
       Width = 129
       Height = 24
+      CharCase = ecUpperCase
       TabOrder = 0
     end
     object Button1: TButton

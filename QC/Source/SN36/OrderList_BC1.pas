@@ -73,6 +73,15 @@ end;
 
 procedure TOrderList_BC.DBGridEh1DblClick(Sender: TObject);
 begin
+
+  if (StockIn_BC.QKCRKS.RecordCount > 0) and
+  (Query1.FieldByName('DDBH').AsString <> StockIn_BC.QKCRKS.FieldByName('DDBH').AsString) then
+  begin
+    ShowMessage('Different OrderNo, cannot be added.');
+    Exit;
+  end;
+
+  StockIn_BC.QKCRKS.Edit;
   StockIn_BC.QKCRKS.FieldByName('DDBH').Value := Query1.FieldByName('DDBH').AsString;
   StockIn_BC.QKCRKS.FieldByName('Article').Value := Query1.FieldByName('Article').AsString;
   StockIn_BC.QKCRKS.FieldByName('XieMing').Value := Query1.FieldByName('XieMing').AsString;

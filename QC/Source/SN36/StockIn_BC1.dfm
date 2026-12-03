@@ -315,7 +315,7 @@ object StockIn_BC: TStockIn_BC
     Top = 193
     Width = 1656
     Height = 337
-    ActivePage = TabSheet2
+    ActivePage = TabSheet3
     Align = alClient
     TabOrder = 1
     OnChange = PC1Change
