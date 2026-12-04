@@ -94,7 +94,6 @@ type
     DBGrid_RY: TDBGridEh;
     qry_QcUSERDate: TDateTimeField;
     qry_QcUSERID: TStringField;
-    qry_QcRandomQty: TFloatField;
     qry_QcLab_Reject: TStringField;
     MenuCode: TEdit;
     Label1: TLabel;
@@ -103,6 +102,7 @@ type
     qry_QcSCFDate: TDateTimeField;
     cbPDF: TCheckBox;
     QTemp: TQuery;
+    qry_QcRandomQty: TIntegerField;
     procedure btnmodifyClick(Sender: TObject);
     procedure btnsaveClick(Sender: TObject);
     function GetUsernameByID(const AID: string): string;
@@ -434,7 +434,7 @@ begin
     SQL.Add('SELECT DISTINCT QC_MaterialDeduction.*,');
     SQL.Add('       clzl.ywpm,');
     SQL.Add('       zszl.zsywjc,');
-    SQL.Add('       dwbh, RandomQty');
+    SQL.Add('       dwbh');
     SQL.Add('FROM QC_MaterialDeduction');
     SQL.Add('LEFT JOIN clzl');
     SQL.Add('  ON clzl.cldh = QC_MaterialDeduction.CLBH');
@@ -442,7 +442,7 @@ begin
     SQL.Add('  ON zszl.zsdh = QC_MaterialDeduction.ZSBH');
     SQL.Add('LEFT JOIN QC_MaterialDeduction_RY');
     SQL.Add('  ON QC_MaterialDeduction_RY.ReportID = QC_MaterialDeduction.ReportID');
-    SQL.Add('LEFT JOIN (');
+    {SQL.Add('LEFT JOIN (');
     SQL.Add('  SELECT CLBH, ReportID,');
     SQL.Add('    CONVERT(NUMERIC(18,2),');
     SQL.Add('      CASE');
@@ -469,7 +469,7 @@ begin
     SQL.Add('  FROM QC_MaterialDeduction');
     SQL.Add(') AS S');
     SQL.Add('  ON S.CLBH = QC_MaterialDeduction.CLBH');
-    SQL.Add(' AND S.ReportID = QC_MaterialDeduction.ReportID');
+    SQL.Add(' AND S.ReportID = QC_MaterialDeduction.ReportID');}
     SQL.Add('WHERE 1=1');
 
     if edtRID.Text <> '' then
@@ -483,7 +483,7 @@ begin
     if edtRy.Text <> '' then
       SQL.Add('AND RY like '''+Trim(edtRy.Text)+'%'' ');
     if ckDateInput.Checked then
-      SQL.Add('AND DateInput >= ''' + FormatDateTime('yyyy-MM-dd', DTP1.Date) + ''' AND DateInput <= ''' + FormatDateTime('yyyy-MM-dd', DTP1.Date) + '''');
+      SQL.Add('AND DateInput >= ''' + FormatDateTime('yyyy-MM-dd', DTP1.Date) + ''' AND DateInput <= ''' + FormatDateTime('yyyy-MM-dd', DTP2.Date) + '''');
     Open;
 
   end;

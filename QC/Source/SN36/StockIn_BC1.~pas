@@ -1311,14 +1311,11 @@ end;
 procedure TStockIn_BC.DBGridEh3DblClick(Sender: TObject);
 begin
 
-  if (QKCRKS.RecordCount > 0) then
+  if (QKCRKS.RecordCount > 0) and
+  (QryPending.FieldByName('SCBH').AsString <> QKCRKS.FieldByName('DDBH').AsString) then
   begin
-    QKCRKS.First;
-    if (QryPending.FieldByName('SCBH').AsString <> QKCRKS.FieldByName('DDBH').AsString) then
-    begin
-      ShowMessage('Different DDBH, cannot be added.');
-      Exit;
-    end
+    ShowMessage('Different OrderNo, cannot be added.');
+    Exit;
   end;
 
   if (DBGridEh3.SelectedField.FieldName = 'DepID') then

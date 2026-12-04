@@ -39,7 +39,7 @@ Sub UpdatePO_DTD()
         On Error GoTo ErrHandler
 
         ' Mo ket noi va gui request
-        Http.Open "POST", "http://192.168.71.18:8080/api/v1/deckers/RePoList", False
+        Http.Open "POST", "http://192.168.84.9:8081/api/v1/deckers/RePoList", False
         Http.SetRequestHeader "Content-Type", "application/json"
         Http.Send Json
 

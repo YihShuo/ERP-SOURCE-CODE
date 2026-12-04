@@ -1311,13 +1311,6 @@ end;
 procedure TStockIn_BC.DBGridEh3DblClick(Sender: TObject);
 begin
 
-  if (QKCRKS.RecordCount > 0) and
-  (QryPending.FieldByName('SCBH').AsString <> QKCRKS.FieldByName('DDBH').AsString) then
-  begin
-    ShowMessage('Different OrderNo, cannot be added.');
-    Exit;
-  end;
-
   if (DBGridEh3.SelectedField.FieldName = 'DepID') then
   begin
     ED_DepID.Text:=QryPending.FieldByName('DepID').value;
@@ -1350,6 +1343,14 @@ begin
   
   if (DBGridEh3.SelectedField.FieldName <> 'DepID') then
   begin
+    //khong cho chen lenh khac vao cung 1 RKNO
+    if (QKCRKS.RecordCount > 0) and
+    (QryPending.FieldByName('SCBH').AsString <> QKCRKS.FieldByName('DDBH').AsString) then
+    begin
+      ShowMessage('Different OrderNo, cannot be added.');
+      Exit;
+    end;
+
     if  not QKCRK.Active then
       Exit;
     if QKCRK.FieldByName('DepID').Value<>QryPending.FieldByName('DepID').value then

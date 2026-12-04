@@ -1096,6 +1096,7 @@ object MaterialDeduction: TMaterialDeduction
       '  CLBH = :CLBH,'
       '  ZSBH = :ZSBH,'
       '  Qty = :Qty,'
+      '  RandomQty = :RandomQty,'
       '  NGQty = :NGQty,'
       '  Defects = :Defects,'
       '  DefectName = :DefectName,'
@@ -1117,16 +1118,16 @@ object MaterialDeduction: TMaterialDeduction
     InsertSQL.Strings = (
       'insert into QC_MaterialDeduction'
       
-        '  (ReportID, DateInput, CLBH, ZSBH, Qty, NGQty, Defects, DefectN' +
-        'ame, QC_FinishDate, '
+        '  (ReportID, DateInput, CLBH, ZSBH, Qty, RandomQty, NGQty, Defec' +
+        'ts, DefectName, QC_FinishDate,'
       
         '   QC_Result, QC_UserID, QC_Date, SendDate, Lab_ID, Lab_Result, ' +
         'Lab_Reject, '
       '   Lab_UserID, Lab_Date, USERID, YN, SCFID, SCFDate)'
       'values'
       
-        '  (:ReportID, :DateInput, :CLBH, :ZSBH, :Qty, :NGQty, :Defects, ' +
-        ':DefectName, '
+        '  (:ReportID, :DateInput, :CLBH, :ZSBH, :Qty, :RandomQty, :NGQty' +
+        ', :Defects, :DefectName, '
       
         '   :QC_FinishDate, :QC_Result, :QC_UserID, :QC_Date, :SendDate, ' +
         ':Lab_ID, '
@@ -1159,7 +1160,7 @@ object MaterialDeduction: TMaterialDeduction
         'm QC_MaterialDeduction'
       'LEFT join clzl on clzl.cldh = QC_MaterialDeduction.CLBH'
       'LEFT join zszl on zszl.zsdh = QC_MaterialDeduction.ZSBH'
-      'LEFT JOIN ('
+      '/*LEFT JOIN ('
       '    SELECT'
       '        CLBH, ReportID, CONVERT(numeric(18,2),'
       '        CASE'
@@ -1185,7 +1186,7 @@ object MaterialDeduction: TMaterialDeduction
       '    FROM QC_MaterialDeduction'
       
         ') AS S ON S.CLBH = QC_MaterialDeduction.CLBH and S.ReportID = QC' +
-        '_MaterialDeduction.ReportID'
+        '_MaterialDeduction.ReportID*/'
       'where 1=1')
     UpdateObject = Upd_QC
     Left = 168
@@ -1287,9 +1288,6 @@ object MaterialDeduction: TMaterialDeduction
       FixedChar = True
       Size = 15
     end
-    object qry_QcRandomQty: TFloatField
-      FieldName = 'RandomQty'
-    end
     object qry_QcLab_Reject: TStringField
       FieldName = 'Lab_Reject'
       FixedChar = True
@@ -1302,6 +1300,9 @@ object MaterialDeduction: TMaterialDeduction
     end
     object qry_QcSCFDate: TDateTimeField
       FieldName = 'SCFDate'
+    end
+    object qry_QcRandomQty: TIntegerField
+      FieldName = 'RandomQty'
     end
   end
   object qry_RY: TQuery
@@ -1402,8 +1403,8 @@ object MaterialDeduction: TMaterialDeduction
   end
   object QGetID: TQuery
     DatabaseName = 'DB'
-    Left = 316
-    Top = 302
+    Left = 324
+    Top = 318
   end
   object QSig: TQuery
     DatabaseName = 'DB'
@@ -1412,7 +1413,7 @@ object MaterialDeduction: TMaterialDeduction
   end
   object QTemp: TQuery
     DatabaseName = 'DB'
-    Left = 404
-    Top = 278
+    Left = 324
+    Top = 286
   end
 end
