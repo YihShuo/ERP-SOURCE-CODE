@@ -16,6 +16,7 @@ object HumidityCheck: THumidityCheck
   Visible = True
   WindowState = wsMaximized
   OnClose = FormClose
+  OnCreate = FormCreate
   OnDestroy = FormDestroy
   PixelsPerInch = 96
   TextHeight = 13
@@ -485,24 +486,48 @@ object HumidityCheck: THumidityCheck
         EditButtons = <>
         FieldName = 'ReportID'
         Footers = <>
+        ReadOnly = True
+      end
+      item
+        EditButtons = <>
+        FieldName = 'ArrDate'
+        Footers = <>
+        Title.Caption = 'Arrival Date'
       end
       item
         EditButtons = <>
         FieldName = 'InspecDate'
         Footers = <>
+        Title.Caption = 'Inspection Date'
       end
       item
         EditButtons = <>
         FieldName = 'Cont'
         Footers = <>
+        Visible = False
         Width = 200
+      end
+      item
+        EditButtons = <>
+        FieldName = 'MatID'
+        Footers = <>
+        Width = 120
       end
       item
         EditButtons = <>
         FieldName = 'MatName'
         Footers = <>
+        ReadOnly = True
         Title.Caption = 'Material Name'
         Width = 200
+      end
+      item
+        EditButtons = <>
+        FieldName = 'dwbh'
+        Footers = <>
+        ReadOnly = True
+        Title.Caption = 'Unit'
+        Width = 50
       end
       item
         EditButtons = <>
@@ -609,7 +634,10 @@ object HumidityCheck: THumidityCheck
     AfterScroll = Query1AfterScroll
     DatabaseName = 'DB'
     SQL.Strings = (
-      'select * from QC_HumidityCheck'
+      
+        'select QC_HumidityCheck.*, ywpm AS MatName, dwbh from QC_Humidit' +
+        'yCheck'
+      'left join clzl on clzl.cldh = QC_HumidityCheck.MatID'
       'where 1=2')
     UpdateObject = UpSQL1
     Left = 448
@@ -625,21 +653,10 @@ object HumidityCheck: THumidityCheck
       FixedChar = True
       Size = 200
     end
-    object Query1MatName: TStringField
-      FieldName = 'MatName'
-      FixedChar = True
-      Size = 200
-    end
     object Query1Supplier: TStringField
       FieldName = 'Supplier'
       FixedChar = True
       Size = 200
-    end
-    object Query1ArrQty: TIntegerField
-      FieldName = 'ArrQty'
-    end
-    object Query1IQty: TIntegerField
-      FieldName = 'IQty'
     end
     object Query1StandardRH: TStringField
       FieldName = 'StandardRH'
@@ -697,6 +714,32 @@ object HumidityCheck: THumidityCheck
     object Query1YN: TSmallintField
       FieldName = 'YN'
     end
+    object Query1MatID: TStringField
+      FieldName = 'MatID'
+      FixedChar = True
+      Size = 100
+    end
+    object Query1MatName: TStringField
+      FieldName = 'MatName'
+      FixedChar = True
+      Size = 200
+    end
+    object Query1ArrDate: TDateTimeField
+      FieldName = 'ArrDate'
+    end
+    object Query1ArrQty: TCurrencyField
+      FieldName = 'ArrQty'
+      currency = False
+    end
+    object Query1IQty: TCurrencyField
+      FieldName = 'IQty'
+      currency = False
+    end
+    object Query1dwbh: TStringField
+      FieldName = 'dwbh'
+      FixedChar = True
+      Size = 4
+    end
   end
   object DS1: TDataSource
     DataSet = Query1
@@ -708,10 +751,10 @@ object HumidityCheck: THumidityCheck
     ModifySQL.Strings = (
       'update QC_HumidityCheck'
       'set'
-      '  ReportID = :ReportID,'
       '  InspecDate = :InspecDate,'
+      '  ArrDate = :ArrDate,'
       '  Cont = :Cont,'
-      '  MatName = :MatName,'
+      '  MatID = :MatID,'
       '  Supplier = :Supplier,'
       '  ArrQty = :ArrQty,'
       '  IQty = :IQty,'
@@ -735,27 +778,27 @@ object HumidityCheck: THumidityCheck
     InsertSQL.Strings = (
       'insert into QC_HumidityCheck'
       
-        '  (ReportID, InspecDate, Cont, MatName, Supplier, ArrQty, IQty, ' +
-        'StandardRH, '
+        '  (ReportID, ArrDate, InspecDate, Cont, MatID, Supplier, ArrQty,' +
+        ' IQty, StandardRH, RealityRH,'
       
-        '   RealityRH, InspecID, Remark, SCFID, SCFDate, LCFID, LCFDate, ' +
-        'MSCFID, '
-      '   MSCFDate, USERID, USERDate, PreparedID, PreparedDate, YN)'
+        '   InspecID, Remark, SCFID, SCFDate, LCFID, LCFDate, MSCFID, MSC' +
+        'FDate, '
+      '   USERID, USERDate, PreparedID, PreparedDate, YN)'
       'values'
       
-        '  (:ReportID, :InspecDate, :Cont, :MatName, :Supplier, :ArrQty, ' +
-        ':IQty, '
+        '  (:ReportID, :ArrDate, :InspecDate, :Cont, :MatID, :Supplier, :' +
+        'ArrQty, :IQty, :StandardRH,'
       
-        '   :StandardRH, :RealityRH, :InspecID, :Remark, :SCFID, :SCFDate' +
-        ', :LCFID, '
+        '   :RealityRH, :InspecID, :Remark, :SCFID, :SCFDate, :LCFID, :LC' +
+        'FDate, '
       
-        '   :LCFDate, :MSCFID, :MSCFDate, :USERID, :USERDate, :PreparedID' +
-        ', :PreparedDate, '
+        '   :MSCFID, :MSCFDate, :USERID, :USERDate, :PreparedID, :Prepare' +
+        'dDate, '
       '   :YN)')
     DeleteSQL.Strings = (
-      
-        'update QC_HumidityCheck set YN = 0 where ReportID := OLD_ReportI' +
-        'D')
+      'delete from QC_HumidityCheck'
+      'where'
+      '  ReportID = :OLD_ReportID')
     Left = 528
     Top = 400
   end

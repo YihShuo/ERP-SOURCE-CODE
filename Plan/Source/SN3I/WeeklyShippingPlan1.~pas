@@ -729,7 +729,7 @@ begin
       SQL.Add('UPDATE ShippingPlan SET Seq = SP.NewSeq');
       SQL.Add('FROM (');
       //SQL.Add('  SELECT Date, Container, Seq, Building, RY, ROW_NUMBER() OVER(PARTITION BY Date ORDER BY UserDate, Seq) AS NewSeq FROM ShippingPlan');
-      SQL.Add('  SELECT Date, Container, Seq, Building, RY, ROW_NUMBER() OVER(ORDER BY Date, Country, Seq) AS NewSeq FROM ShippingPlan');
+      SQL.Add('  SELECT Date, Container, Seq, Building, RY, ROW_NUMBER() OVER(ORDER BY Date, Container, Country, Seq, UserDate) AS NewSeq FROM ShippingPlan');
       SQL.Add('  WHERE CAST(Date AS date) BETWEEN ''' + FormatDateTime('yyyy/MM/dd', MinDate) + ''' AND ''' + FormatDateTime('yyyy/MM/dd', MaxDate) + ''' AND GSBH = ''' + main.Edit2.Text + '''');
       SQL.Add(') AS SP');
       SQL.Add('WHERE CAST(ShippingPlan.Date AS date) = CAST(SP.Date AS date) AND ShippingPlan.Container = SP.Container AND ShippingPlan.Seq = SP.Seq AND ShippingPlan.Building = SP.Building AND ShippingPlan.RY = SP.RY');
@@ -1088,7 +1088,8 @@ begin
       SQL.Clear;
       SQL.Add('UPDATE ShippingPlan SET Seq = SP.NewSeq');
       SQL.Add('FROM (');
-      SQL.Add('  SELECT Date, Container, Seq, Building, RY, ROW_NUMBER() OVER(PARTITION BY Date ORDER BY UserDate, Seq) AS NewSeq FROM ShippingPlan');
+      //SQL.Add('  SELECT Date, Container, Seq, Building, RY, ROW_NUMBER() OVER(PARTITION BY Date ORDER BY UserDate, Seq) AS NewSeq FROM ShippingPlan');
+      SQL.Add('  SELECT Date, Container, Seq, Building, RY, ROW_NUMBER() OVER(ORDER BY Date, Container, Country, Seq, UserDate) AS NewSeq FROM ShippingPlan');
       SQL.Add('  WHERE Date = ''' + FormatDateTime('yyyy/MM/dd', Query2.FieldByName('Date').AsDateTime) + ''' AND GSBH = ''' + main.Edit2.Text + '''');
       SQL.Add(') AS SP');
       SQL.Add('WHERE ShippingPlan.Date = SP.Date AND ShippingPlan.Container = SP.Container AND ShippingPlan.Seq = SP.Seq AND ShippingPlan.Building = SP.Building AND ShippingPlan.RY = SP.RY');

@@ -161,6 +161,7 @@ type
     QKCRKSDefectID: TStringField;
     QCheckKCLL: TQuery;
     QDel: TQuery;
+    QKCRKSDefectSource: TStringField;
     procedure BB1Click(Sender: TObject);
     procedure Button1Click(Sender: TObject);
     procedure BB2Click(Sender: TObject);
@@ -300,14 +301,14 @@ begin
     SQL.Add('ORDER BY YYBH');
     Active := true;
 
-    DBGridEh2.Columns[11].KeyList.Clear;
-    DBGridEh2.Columns[11].PickList.Clear;
-    DBGridEh2.Columns[11].KeyList.Add('N/A');
-    DBGridEh2.Columns[11].PickList.Add('N/A');
+    DBGridEh2.Columns[12].KeyList.Clear;
+    DBGridEh2.Columns[12].PickList.Clear;
+    DBGridEh2.Columns[12].KeyList.Add('N/A');
+    DBGridEh2.Columns[12].PickList.Add('N/A');
     while not Eof do
     begin
-      DBGridEh2.Columns[11].PickList.Add(FieldByName('YYBH').AsString + ' - [' + FieldByName('ZWSM').AsString + ']');
-      DBGridEh2.Columns[11].KeyList.Add(FieldByName('YYBH').AsString);
+      DBGridEh2.Columns[12].PickList.Add(FieldByName('YYBH').AsString + ' - [' + FieldByName('ZWSM').AsString + ']');
+      DBGridEh2.Columns[12].KeyList.Add(FieldByName('YYBH').AsString);
       Next;
     end;
   end;
@@ -818,7 +819,9 @@ begin
         usInserted:
         begin
           if (QKCRKS.FieldByName('Grade').AsString <> '') AND (QKCRKS.FieldByName('DDBH').AsString <> '') AND (QKCRKS.FieldByName('Size').AsString <> '')
-                AND (QKCRKS.FieldByName('DefectID').AsString <> '') AND (QKCRKS.FieldByName('Carton_No').AsString <> '') AND (QKCRKS.FieldByName('KCBH').AsString <> '') AND (QKCRKS.FieldByName('RorL').AsString <> '') then
+                AND (QKCRKS.FieldByName('DefectID').AsString <> '') AND (QKCRKS.FieldByName('Carton_No').AsString <> '')
+                AND (QKCRKS.FieldByName('KCBH').AsString <> '') AND (QKCRKS.FieldByName('RorL').AsString <> '')
+                AND (QKCRKS.FieldByName('DefectSource').AsString <> '') then
           begin            
             QKCRKS.Edit;
             QKCRKS.FieldByName('UserID').Value := main.Edit1.Text;
@@ -908,7 +911,7 @@ begin
             UP_KCRKS.Apply(ukModify);
           end
           else begin
-            showmessage('Grade/DDBH/Size/DefectID/KCBH/Carton_No Need to fill');
+            showmessage('Grade/DDBH/Size/Defect Source/DefectID/KCBH/Carton_No Need to fill');
             Exit;
             //QKCRKS.Delete;
           end
@@ -1367,12 +1370,12 @@ begin
     QKCRKS.FieldByName('Size').Value := QryPending.FieldByName('Size').AsString;
     QKCRKS.FieldByName('RorL').Value := QryPending.FieldByName('RorL').AsString;
     //add
-    if DBGridEh2.Columns[11].KeyList.IndexOf(QryPending.FieldByName('DefectID').AsString) = -1 then
+    if DBGridEh2.Columns[12].KeyList.IndexOf(QryPending.FieldByName('DefectID').AsString) = -1 then
     begin
-      DBGridEh2.Columns[11].KeyList.Add(QryPending.FieldByName('DefectID').AsString);
-      DBGridEh2.Columns[11].PickList.Add(QryPending.FieldByName('DefectID').AsString);
+      DBGridEh2.Columns[12].KeyList.Add(QryPending.FieldByName('DefectID').AsString);
+      DBGridEh2.Columns[12].PickList.Add(QryPending.FieldByName('DefectID').AsString);
     end;
-    //DBGridEh2.Columns[11].KeyList.Add(QryPending.FieldByName('DefectID').AsString);
+    //DBGridEh2.Columns[12].KeyList.Add(QryPending.FieldByName('DefectID').AsString);
     //QKCRKS.FieldByName('DefectID').Value := QryPending.FieldByName('DefectID').AsString;
     QKCRKS.FieldByName('DefectID').Value := Copy(QryPending.FieldByName('DefectID').AsString, 1, Length(QryPending.FieldByName('DefectID').AsString) - 1);
 

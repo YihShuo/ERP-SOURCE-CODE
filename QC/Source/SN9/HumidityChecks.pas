@@ -48,10 +48,7 @@ type
     Query1ReportID: TIntegerField;
     Query1InspecDate: TDateTimeField;
     Query1Cont: TStringField;
-    Query1MatName: TStringField;
     Query1Supplier: TStringField;
-    Query1ArrQty: TIntegerField;
-    Query1IQty: TIntegerField;
     Query1StandardRH: TStringField;
     Query1RealityRH: TStringField;
     Query1InspecID: TStringField;
@@ -67,6 +64,12 @@ type
     Query1PreparedID: TStringField;
     Query1PreparedDate: TDateTimeField;
     Query1YN: TSmallintField;
+    Query1MatID: TStringField;
+    Query1MatName: TStringField;
+    Query1ArrDate: TDateTimeField;
+    Query1ArrQty: TCurrencyField;
+    Query1IQty: TCurrencyField;
+    Query1dwbh: TStringField;
     procedure bExcelClick(Sender: TObject);
     procedure BB1Click(Sender: TObject);
     procedure BB2Click(Sender: TObject);
@@ -88,6 +91,7 @@ type
     procedure Query1AfterScroll(DataSet: TDataSet);
     procedure DS1StateChange(Sender: TObject);
     procedure LockDBGrid;
+    procedure FormCreate(Sender: TObject);
   private
     { Private declarations }
   public
@@ -250,10 +254,10 @@ begin
   else
   begin
     LastID := QGetID.FieldByName('ReportID').AsString;
-    Seq := StrToInt(Copy(LastID, 5, 4)) + 1;
+    Seq := StrToInt(Copy(LastID, 5, 5)) + 1;
   end;
 
-  Result := Prefix + FormatFloat('0000', Seq);
+  Result := Prefix + FormatFloat('00000', Seq);
 end;
 
 procedure THumidityCheck.bExcelClick(Sender: TObject);
@@ -346,7 +350,7 @@ begin
         case query1.updatestatus of
           usinserted:
             begin
-              if Query1.FieldByName('MatName').IsNull then
+              if Query1.FieldByName('MatID').IsNull then
               begin
                 query1.delete;
               end else
@@ -417,16 +421,18 @@ begin
   begin
     Active := false;
     SQL.Clear;
-    SQL.Add('select * from QC_HumidityCheck where 1=1 and YN <> 0');
+    SQL.Add('select QC_HumidityCheck.*, ywpm AS MatName, dwbh from QC_HumidityCheck ');
+    SQL.Add('left join clzl on clzl.cldh = QC_HumidityCheck.MatID ');
+    SQL.Add('where 1=1 and QC_HumidityCheck.YN <> 0');
 
     if ckInsDate.Checked then
       SQL.Add('and CAST(InspecDate as Date) = '''+FormatDateTime('yyyy-mm-dd', dtpInsDate.Date)+''' ');
     if ckUSERDate.Checked then
-      SQL.Add('and CAST(USERDate as Date) = '''+FormatDateTime('yyyy-mm-dd', dtpUSERDate.Date)+''' ');
+      SQL.Add('and CAST(QC_HumidityCheck.USERDate as Date) = '''+FormatDateTime('yyyy-mm-dd', dtpUSERDate.Date)+''' ');
     if edtCont.Text <> '' then
       SQL.Add('and Cont like '''+edtCont.Text+'%'' ');
     if edtMatName.Text <> '' then
-      SQL.Add('and MatName like '''+edtMatName.Text+'%'' ');
+      SQL.Add('and ywpm like '''+edtMatName.Text+'%'' ');
     if edtZSBH.Text <> '' then
       SQL.Add('and Supplier like '''+edtZSBH.Text+'%'' ');
     Active := true;
@@ -443,18 +449,18 @@ var
   SigS, SigMS, SigL, SigP: Boolean;
 begin
 
-  AppDir := ExtractFilePath(Application.ExeName);
+  {AppDir := ExtractFilePath(Application.ExeName);
 
   if not DirectoryExists(AppDir) then
     ForceDirectories(AppDir);
 
   SrcFile := '\\192.168.71.4\erp\lys_erp\A-QIP-008C.xlsx';
-  DstFile := IncludeTrailingPathDelimiter(AppDir) + 'A-QIP-008C.xlsx';
+  DstFile := IncludeTrailingPathDelimiter(AppDir) + 'A-QIP-008D.xlsx';
 
   if not CopyFile(PChar(SrcFile), PChar(DstFile), False) then
-    ShowMessage('Copy file that bai');
+    ShowMessage('Copy file that bai');}
 
-  DuongDanFile := ExtractFilePath(ParamStr(0)) + 'A-QIP-008C.xlsx';
+  DuongDanFile := ExtractFilePath(ParamStr(0)) + 'A-QIP-008D.xlsx';
 
   StartRow := 5;
 
@@ -464,13 +470,13 @@ begin
     begin
       SaveDialog.Filter := 'Excel Files (*.xlsx)|*.xlsx';
       SaveDialog.DefaultExt := 'xlsx';
-      SaveDialog.FileName := 'A-QIP-008C_' + FormatDateTime('yyyy-mm-dd_hh-nn-ss', Now) + '.xlsx';
+      SaveDialog.FileName := 'A-QIP-008D_' + FormatDateTime('yyyy-mm-dd_hh-nn-ss', Now) + '.xlsx';
       SaveDialog.Title := 'Chon noi luu file Excel moi';
     end else
     begin
       SaveDialog.Filter := 'PDF (*.pdf)|*.pdf';
       SaveDialog.DefaultExt := 'pdf';
-      SaveDialog.FileName := 'A-QIP-008C_' + FormatDateTime('yyyy-mm-dd_hh-nn-ss', Now) + '.pdf';
+      SaveDialog.FileName := 'A-QIP-008D_' + FormatDateTime('yyyy-mm-dd_hh-nn-ss', Now) + '.pdf';
       SaveDialog.Title := 'Chon noi luu file PDF moi';
     end;
 
@@ -499,12 +505,12 @@ begin
     borderRange.Borders.Weight := 2;
 
 
-    Worksheet.Cells[InsertRow, 1].Value := FormatDateTime('dd-mm-yyyy',Query1.FieldByName('InspecDate').AsDateTime);
-    Worksheet.Cells[InsertRow, 2].Value := Query1.FieldByName('Cont').AsString;
-    Worksheet.Cells[InsertRow, 3].Value := Query1.FieldByName('MatName').AsString;
+    Worksheet.Cells[InsertRow, 1].Value := FormatDateTime('dd-mm-yyyy',Query1.FieldByName('ArrDate').AsDateTime);
+    Worksheet.Cells[InsertRow, 2].Value := FormatDateTime('dd-mm-yyyy',Query1.FieldByName('InspecDate').AsDateTime);
+    Worksheet.Cells[InsertRow, 3].Value := Query1.FieldByName('MatID').AsString;
     Worksheet.Cells[InsertRow, 4].Value := Query1.FieldByName('Supplier').AsString;
-    Worksheet.Cells[InsertRow, 5].Value := Query1.FieldByName('ArrQty').AsString;
-    Worksheet.Cells[InsertRow, 6].Value := Query1.FieldByName('IQty').AsString;
+    Worksheet.Cells[InsertRow, 5].Value := Query1.FieldByName('ArrQty').AsString + Query1.FieldByName('dwbh').AsString;
+    Worksheet.Cells[InsertRow, 6].Value := Query1.FieldByName('IQty').AsString + Query1.FieldByName('dwbh').AsString;
     Worksheet.Cells[InsertRow, 7].Value := Query1.FieldByName('StandardRH').AsString;
     Worksheet.Cells[InsertRow, 8].Value := Query1.FieldByName('RealityRH').AsString;
     Worksheet.Cells[InsertRow, 9].Value := Query1.FieldByName('InspecID').AsString;
@@ -684,6 +690,12 @@ end;
 procedure THumidityCheck.DS1StateChange(Sender: TObject);
 begin
   //LockDBGrid;
+end;
+
+procedure THumidityCheck.FormCreate(Sender: TObject);
+begin
+  dtpUSERDate.Date := Date;
+  dtpInsDate.Date := Date;
 end;
 
 end.

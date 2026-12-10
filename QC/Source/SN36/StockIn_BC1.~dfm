@@ -315,7 +315,7 @@ object StockIn_BC: TStockIn_BC
     Top = 193
     Width = 1656
     Height = 337
-    ActivePage = TabSheet3
+    ActivePage = TabSheet2
     Align = alClient
     TabOrder = 1
     OnChange = PC1Change
@@ -691,6 +691,18 @@ object StockIn_BC: TStockIn_BC
             Width = 50
           end
           item
+            EditButtons = <>
+            FieldName = 'DefectSource'
+            Footers = <>
+            PickList.Strings = (
+              'Assembly Line'
+              'Repacking Inspection'
+              'Final Inspection'
+              'Overrun')
+            Title.Caption = #29986#21697#36039#26009'|Defect Source'
+            Width = 150
+          end
+          item
             DisplayFormat = '#0.0'
             EditButtons = <>
             FieldName = 'Qty'
@@ -820,13 +832,13 @@ object StockIn_BC: TStockIn_BC
             EditButtons = <>
             FieldName = 'GSBH'
             Footers = <>
-            Width = 40
+            Width = 53
           end
           item
             EditButtons = <>
             FieldName = 'DefectID'
             Footers = <>
-            Width = 54
+            Width = 69
           end
           item
             EditButtons = <>
@@ -1920,10 +1932,10 @@ object StockIn_BC: TStockIn_BC
         'KCRKS_BC.DefectID, KCRKS_BC.CheckDate, KCRKS_BC.UserID, KCRKS_BC' +
         '.UserDate, KCRKS_BC.YN '
       
-        ',KCRKS_BC.RemainQty,KCRKS_BC.RorL,KCRKS_BC.KCBH,CASE WHEN KCRKS_' +
-        'BC.DefectID LIKE '#39'CF%'#39' THEN '#39'Repacking'#39' WHEN KCRKS_BC.DefectID L' +
-        'IKE '#39'Q%'#39' THEN '#39'TQC'#39' WHEN KCRKS_BC.DefectID LIKE '#39'RQ%'#39' THEN '#39'RQC'#39 +
-        ' ELSE '#39'Unknown'#39' END AS Source'
+        ',KCRKS_BC.RemainQty,KCRKS_BC.RorL,KCRKS_BC.KCBH,KCRKS_BC.DefectS' +
+        'ource,CASE WHEN KCRKS_BC.DefectID LIKE '#39'CF%'#39' THEN '#39'Repacking'#39' WH' +
+        'EN KCRKS_BC.DefectID LIKE '#39'Q%'#39' THEN '#39'TQC'#39' WHEN KCRKS_BC.DefectID' +
+        ' LIKE '#39'RQ%'#39' THEN '#39'RQC'#39' ELSE '#39'Unknown'#39' END AS Source'
       'FROM KCRKS_BC'
       'LEFT JOIN DDZL ON DDZL.DDBH = KCRKS_BC.DDBH'
       
@@ -2027,6 +2039,11 @@ object StockIn_BC: TStockIn_BC
       FixedChar = True
       Size = 9
     end
+    object QKCRKSDefectSource: TStringField
+      FieldName = 'DefectSource'
+      FixedChar = True
+      Size = 30
+    end
   end
   object DS2: TDataSource
     DataSet = QKCRKS
@@ -2043,6 +2060,7 @@ object StockIn_BC: TStockIn_BC
       '  DDBH = :DDBH,'
       '  Size = :Size,'
       '  Qty = :Qty,'
+      '  DefectSource = :DefectSource,'
       '  DefectID = :DefectID,'
       '  CheckDate = :CheckDate,'
       '  UserID = :UserID,'
@@ -2062,13 +2080,13 @@ object StockIn_BC: TStockIn_BC
     InsertSQL.Strings = (
       'insert into KCRKS_BC'
       
-        '  (RKNO, Carton_No, Grade, DDBH, Size, Qty, DefectID, CheckDate,' +
-        ' UserID, '
+        '  (RKNO, Carton_No, Grade, DDBH, Size, Qty, DefectSource, Defect' +
+        'ID, CheckDate, UserID,'
       '   UserDate, YN, RemainQty, RorL, KCBH)'
       'values'
       
-        '  (:RKNO, :Carton_No, :Grade, :DDBH, :Size, :Qty, :DefectID, :Ch' +
-        'eckDate, '
+        '  (:RKNO, :Carton_No, :Grade, :DDBH, :Size, :Qty, :DefectSource,' +
+        ' :DefectID, :CheckDate,'
       '   :UserID,  GetDate(), :YN, :RemainQty, :RorL, :KCBH)')
     DeleteSQL.Strings = (
       'delete from KCRKS_BC'

@@ -30,8 +30,8 @@ Sub GetMaxExeDate()
     ' Duyet tung dong
     For i = 2 To lastRow
 
-        KHPO = Trim(ws.Cells(i, "G").Value)
-        ARTICLE = Trim(ws.Cells(i, "J").Value)
+        KHPO = Trim(ws.Cells(i, "A").Value)
+        ARTICLE = Trim(ws.Cells(i, "D").Value)
 
         ' Neu A va B co du lieu thi moi truy van
         If KHPO <> "" And ARTICLE <> "" Then
@@ -62,17 +62,17 @@ Sub GetMaxExeDate()
             rs.Open SQL, conn, 0, 1
 
             If Not rs.EOF Then
-                ws.Cells(i, "Y").Value = rs.Fields("EXEDATE").Value
-                ws.Cells(i, "Y").NumberFormat = "yyyy-mm-dd"
+                ws.Cells(i, "E").Value = rs.Fields("EXEDATE").Value
+                ws.Cells(i, "E").NumberFormat = "yyyy-mm-dd"
             Else
-                'ws.Cells(i, "Y").Value = ""
+                'ws.Cells(i, "E").Value = ""
             End If
 
             rs.Close
             Set rs = Nothing
 
         Else
-            'ws.Cells(i, "Y").Value = ""
+            'ws.Cells(i, "E").Value = ""
         End If
 
     Next i

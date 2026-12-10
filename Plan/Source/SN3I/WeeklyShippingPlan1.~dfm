@@ -1,6 +1,6 @@
 object WeeklyShippingPlan: TWeeklyShippingPlan
-  Left = 339
-  Top = 226
+  Left = 259
+  Top = 199
   Width = 1457
   Height = 675
   Caption = 'Weekly Shipping Plan'
