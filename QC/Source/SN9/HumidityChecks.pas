@@ -49,8 +49,6 @@ type
     Query1InspecDate: TDateTimeField;
     Query1Cont: TStringField;
     Query1Supplier: TStringField;
-    Query1StandardRH: TStringField;
-    Query1RealityRH: TStringField;
     Query1InspecID: TStringField;
     Query1Remark: TStringField;
     Query1SCFID: TStringField;
@@ -70,6 +68,8 @@ type
     Query1ArrQty: TCurrencyField;
     Query1IQty: TCurrencyField;
     Query1dwbh: TStringField;
+    Query1StandardRH: TStringField;
+    Query1RealityRH: TStringField;
     procedure bExcelClick(Sender: TObject);
     procedure BB1Click(Sender: TObject);
     procedure BB2Click(Sender: TObject);
@@ -128,7 +128,7 @@ begin
     DBGrid1.FieldColumns['MSCFDate'].ReadOnly      := True;
     DBGrid1.FieldColumns['USERID'].ReadOnly        := True;
     DBGrid1.FieldColumns['USERDate'].ReadOnly      := True;
-    DBGrid1.FieldColumns['PreparedID'].ReadOnly    := True;
+    //DBGrid1.FieldColumns['PreparedID'].ReadOnly    := True;
     DBGrid1.FieldColumns['PreparedDate'].ReadOnly  := True;
     DBGrid1.FieldColumns['YN'].ReadOnly            := True;
   end;

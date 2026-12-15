@@ -49,8 +49,6 @@ type
     Query1InspecDate: TDateTimeField;
     Query1Cont: TStringField;
     Query1Supplier: TStringField;
-    Query1StandardRH: TStringField;
-    Query1RealityRH: TStringField;
     Query1InspecID: TStringField;
     Query1Remark: TStringField;
     Query1SCFID: TStringField;
@@ -70,6 +68,8 @@ type
     Query1ArrQty: TCurrencyField;
     Query1IQty: TCurrencyField;
     Query1dwbh: TStringField;
+    Query1StandardRH: TStringField;
+    Query1RealityRH: TStringField;
     procedure bExcelClick(Sender: TObject);
     procedure BB1Click(Sender: TObject);
     procedure BB2Click(Sender: TObject);
@@ -509,8 +509,8 @@ begin
     Worksheet.Cells[InsertRow, 2].Value := FormatDateTime('dd-mm-yyyy',Query1.FieldByName('InspecDate').AsDateTime);
     Worksheet.Cells[InsertRow, 3].Value := Query1.FieldByName('MatID').AsString;
     Worksheet.Cells[InsertRow, 4].Value := Query1.FieldByName('Supplier').AsString;
-    Worksheet.Cells[InsertRow, 5].Value := Query1.FieldByName('ArrQty').AsString;
-    Worksheet.Cells[InsertRow, 6].Value := Query1.FieldByName('IQty').AsString;
+    Worksheet.Cells[InsertRow, 5].Value := Query1.FieldByName('ArrQty').AsString + Query1.FieldByName('dwbh').AsString;
+    Worksheet.Cells[InsertRow, 6].Value := Query1.FieldByName('IQty').AsString + Query1.FieldByName('dwbh').AsString;
     Worksheet.Cells[InsertRow, 7].Value := Query1.FieldByName('StandardRH').AsString;
     Worksheet.Cells[InsertRow, 8].Value := Query1.FieldByName('RealityRH').AsString;
     Worksheet.Cells[InsertRow, 9].Value := Query1.FieldByName('InspecID').AsString;

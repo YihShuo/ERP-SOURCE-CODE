@@ -554,11 +554,13 @@ object HumidityCheck: THumidityCheck
         EditButtons = <>
         FieldName = 'StandardRH'
         Footers = <>
+        Width = 99
       end
       item
         EditButtons = <>
         FieldName = 'RealityRH'
         Footers = <>
+        Width = 136
       end
       item
         EditButtons = <>
@@ -658,14 +660,6 @@ object HumidityCheck: THumidityCheck
       FixedChar = True
       Size = 200
     end
-    object Query1StandardRH: TStringField
-      FieldName = 'StandardRH'
-      FixedChar = True
-    end
-    object Query1RealityRH: TStringField
-      FieldName = 'RealityRH'
-      FixedChar = True
-    end
     object Query1InspecID: TStringField
       FieldName = 'InspecID'
       FixedChar = True
@@ -739,6 +733,16 @@ object HumidityCheck: THumidityCheck
       FieldName = 'dwbh'
       FixedChar = True
       Size = 4
+    end
+    object Query1StandardRH: TStringField
+      FieldName = 'StandardRH'
+      FixedChar = True
+      Size = 50
+    end
+    object Query1RealityRH: TStringField
+      FieldName = 'RealityRH'
+      FixedChar = True
+      Size = 1000
     end
   end
   object DS1: TDataSource
