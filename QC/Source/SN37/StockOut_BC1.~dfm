@@ -356,7 +356,7 @@ object StockOut_BC: TStockOut_BC
             Footers = <>
             ReadOnly = True
             Title.Caption = #20986#24235#21934#34399'|List No'
-            Width = 120
+            Width = 100
           end
           item
             Color = cl3DLight
@@ -471,7 +471,7 @@ object StockOut_BC: TStockOut_BC
             Footers = <>
             ReadOnly = True
             Title.Caption = #20986#24235#21934#34399'|List No'
-            Width = 120
+            Width = 100
           end
           item
             ButtonStyle = cbsNone
@@ -488,7 +488,7 @@ object StockOut_BC: TStockOut_BC
             FieldName = 'DDBH'
             Footers = <>
             Title.Caption = #35330#21934#32232#34399'|Order'
-            Width = 119
+            Width = 100
             OnEditButtonClick = DBGridEh2Columns2EditButtonClick
           end
           item
@@ -498,7 +498,7 @@ object StockOut_BC: TStockOut_BC
             Footers = <>
             ReadOnly = True
             Title.Caption = #22411#39636'|SKU'
-            Width = 80
+            Width = 95
           end
           item
             Color = cl3DLight
@@ -693,6 +693,8 @@ object StockOut_BC: TStockOut_BC
             FieldName = 'RorL'
             Footers = <>
             ReadOnly = True
+            Title.Caption = 'ShoeSide'
+            Width = 65
           end
           item
             EditButtons = <>
@@ -804,6 +806,8 @@ object StockOut_BC: TStockOut_BC
             EditButtons = <>
             FieldName = 'RorL'
             Footers = <>
+            Title.Caption = 'ShoeSide'
+            Width = 65
           end>
       end
     end

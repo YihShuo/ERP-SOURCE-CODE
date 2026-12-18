@@ -123,6 +123,28 @@ var
 begin
   Lst := TStringList.Create;
   try
+
+    //====================================================
+    // XOA TOAN BO DU LIEU CU TRUOC DO
+    //====================================================
+    Query1.First;
+    while not Query1.Eof do
+    begin
+      QDelCarton.Close;
+      QDelCarton.SQL.Clear;
+      QDelCarton.SQL.Add('DELETE FROM ShippingPlanCarton');
+      QDelCarton.SQL.Add('WHERE RY = ''' + Query1.FieldByName('RY').AsString + '''');
+      QDelCarton.SQL.Add('AND CAST(Date AS date) = CAST(''' +
+        FormatDateTime('yyyy/MM/dd', Query1.FieldByName('Date').AsDateTime) + ''' AS date)');
+      QDelCarton.SQL.Add('AND Container = ''' + Query1.FieldByName('Container').AsString + '''');
+      QDelCarton.ExecSQL;
+
+      Query1.Next;
+    end;
+
+    //====================================================
+    // CHAY CODE INSERT DATA
+    //====================================================
     Query1.First;
     while not Query1.Eof do
     begin
@@ -130,22 +152,6 @@ begin
 
       if (Remark <> '') and (Pos('-', Remark) > 0) then
       begin
-        //====================================================
-        // Xoa du lieu cu
-        //====================================================
-        QDelCarton.Close;
-        QDelCarton.SQL.Clear;
-        QDelCarton.SQL.Add('DELETE FROM ShippingPlanCarton');
-        QDelCarton.SQL.Add('WHERE RY = ''' + Query1.FieldByName('RY').AsString + '''');
-        QDelCarton.SQL.Add('AND CAST(Date AS date) = CAST(''' + FormatDateTime('yyyy/MM/dd', Query1.FieldByName('Date').AsDateTime) + ''' AS date)');
-        QDelCarton.SQL.Add('AND Container = ''' + Query1.FieldByName('Container').AsString + '''');
-
-        {if Query1.FieldByName('Con_No').IsNull then
-          QDelCarton.SQL.Add('AND Con_No = '''' ')
-        else
-          QDelCarton.SQL.Add('AND Con_No = ''' + Query1.FieldByName('Con_No').AsString + ''' ');}
-
-        QDelCarton.ExecSQL;
 
         //====================================================
         // Chuan bi INSERT
@@ -578,13 +584,13 @@ begin
                   end;
 
                   FieldByName('Con_No').Value :=
-                    Trim(Copy(Sheet.Cells[Row, Col + 10].Value, 1,
-                        Pos('/', Sheet.Cells[Row, Col + 10].Value) - 1));
+                    UpperCase(Trim(Copy(Sheet.Cells[Row, Col + 10].Value, 1,
+                        Pos('/', Sheet.Cells[Row, Col + 10].Value) - 1)));
 
                   FieldByName('PlateID').Value :=
-                    Trim(Copy(Sheet.Cells[Row, Col + 10].Value,
+                    UpperCase(Trim(Copy(Sheet.Cells[Row, Col + 10].Value,
                         Pos('/', Sheet.Cells[Row, Col + 10].Value) + 1,
-                        Length(Sheet.Cells[Row, Col + 10].Value)));
+                        Length(Sheet.Cells[Row, Col + 10].Value))));
 
                   {if Pos('/', Sheet.Cells[Row, Col + 10].Value) > 0 then
                   begin

@@ -28,14 +28,14 @@ object Inventory_BC: TInventory_BC
     Align = alTop
     TabOrder = 1
     object Label1: TLabel
-      Left = 152
+      Left = 176
       Top = 16
       Width = 27
       Height = 16
       Caption = 'SKU'
     end
     object Label2: TLabel
-      Left = 288
+      Left = 304
       Top = 16
       Width = 38
       Height = 16
@@ -43,31 +43,39 @@ object Inventory_BC: TInventory_BC
     end
     object Label3: TLabel
       Left = 8
-      Top = 16
+      Top = 48
       Width = 29
       Height = 16
       Caption = 'Date'
     end
     object Label4: TLabel
-      Left = 400
+      Left = 8
       Top = 16
       Width = 55
       Height = 16
       Caption = 'Order No'
     end
     object Label15: TLabel
-      Left = 8
+      Left = 272
       Top = 56
       Width = 36
       Height = 16
       Caption = 'KCBH'
     end
     object Label16: TLabel
-      Left = 144
+      Left = 408
       Top = 56
       Width = 39
       Height = 16
       Caption = 'Carton'
+    end
+    object Label11: TLabel
+      Left = 128
+      Top = 48
+      Width = 4
+      Height = 16
+      Caption = '-'
+      Visible = False
     end
     object Button1: TButton
       Left = 552
@@ -88,14 +96,14 @@ object Inventory_BC: TInventory_BC
       OnClick = Button2Click
     end
     object ED_SKU1: TEdit
-      Left = 184
+      Left = 208
       Top = 12
       Width = 89
       Height = 24
       TabOrder = 2
     end
     object CB1: TComboBox
-      Left = 331
+      Left = 347
       Top = 12
       Width = 62
       Height = 24
@@ -110,14 +118,15 @@ object Inventory_BC: TInventory_BC
         'C')
     end
     object DTP5: TDateTimePicker
-      Left = 42
-      Top = 12
+      Left = 138
+      Top = 44
       Width = 97
       Height = 24
       Date = 44873.360677210650000000
       Format = 'yyyy/MM/dd'
       Time = 44873.360677210650000000
       TabOrder = 4
+      Visible = False
       OnChange = DTP5Change
     end
     object Button7: TButton
@@ -139,7 +148,7 @@ object Inventory_BC: TInventory_BC
       OnClick = Button8Click
     end
     object ED_Order: TEdit
-      Left = 456
+      Left = 64
       Top = 12
       Width = 89
       Height = 24
@@ -147,14 +156,14 @@ object Inventory_BC: TInventory_BC
       TabOrder = 7
     end
     object Ed_KCBH: TEdit
-      Left = 48
+      Left = 312
       Top = 52
       Width = 89
       Height = 24
       TabOrder = 8
     end
     object ED_Carton: TEdit
-      Left = 184
+      Left = 448
       Top = 52
       Width = 89
       Height = 24
@@ -178,17 +187,28 @@ object Inventory_BC: TInventory_BC
       TabOrder = 11
       OnClick = btn1Click
     end
+    object DTP0: TDateTimePicker
+      Left = 40
+      Top = 44
+      Width = 89
+      Height = 24
+      Date = 46373.406578229170000000
+      Format = 'yyyy/MM/dd'
+      Time = 46373.406578229170000000
+      TabOrder = 12
+    end
   end
   object PC1: TPageControl
     Left = 0
     Top = 81
     Width = 1142
     Height = 507
-    ActivePage = TabSheet1
+    ActivePage = ts3
     Align = alClient
     TabOrder = 0
+    OnChange = PC1Change
     OnChanging = PC1Changing
-    object TabSheet1: TTabSheet
+    object ts0: TTabSheet
       Caption = 'Inventory'
       object DBGridEh1: TDBGridEh
         Left = 0
@@ -242,7 +262,7 @@ object Inventory_BC: TInventory_BC
             EditButtons = <>
             FieldName = 'Article'
             Footers = <>
-            Width = 99
+            Width = 100
           end
           item
             EditButtons = <>
@@ -1743,6 +1763,337 @@ object Inventory_BC: TInventory_BC
           end>
       end
     end
+    object ts2: TTabSheet
+      Caption = 'BGradeReport'
+      ImageIndex = 4
+      object DBGridEh4: TDBGridEh
+        Left = 0
+        Top = 0
+        Width = 1134
+        Height = 476
+        Align = alClient
+        DataSource = DS5
+        Flat = False
+        FooterColor = clWindow
+        FooterFont.Charset = DEFAULT_CHARSET
+        FooterFont.Color = clWindowText
+        FooterFont.Height = -13
+        FooterFont.Name = 'MS Sans Serif'
+        FooterFont.Style = []
+        TabOrder = 0
+        TitleFont.Charset = DEFAULT_CHARSET
+        TitleFont.Color = clWindowText
+        TitleFont.Height = -13
+        TitleFont.Name = 'MS Sans Serif'
+        TitleFont.Style = []
+        Columns = <
+          item
+            EditButtons = <>
+            FieldName = 'DepMemo'
+            Footers = <>
+            Width = 105
+          end
+          item
+            EditButtons = <>
+            FieldName = 'InputDate'
+            Footers = <>
+            Width = 70
+          end
+          item
+            EditButtons = <>
+            FieldName = 'DefectSource'
+            Footers = <>
+            Width = 100
+          end
+          item
+            EditButtons = <>
+            FieldName = 'Grade'
+            Footers = <>
+            Width = 44
+          end
+          item
+            EditButtons = <>
+            FieldName = 'DDBH'
+            Footers = <>
+            Width = 90
+          end
+          item
+            EditButtons = <>
+            FieldName = 'StyleNo'
+            Footers = <>
+            Width = 70
+          end
+          item
+            EditButtons = <>
+            FieldName = 'ColorCode'
+            Footers = <>
+            Width = 70
+          end
+          item
+            EditButtons = <>
+            FieldName = 'XieMing'
+            Footers = <>
+            Width = 150
+          end
+          item
+            EditButtons = <>
+            FieldName = 'JiJie'
+            Footers = <>
+            Width = 34
+          end
+          item
+            EditButtons = <>
+            FieldName = '01.0'
+            Footers = <>
+          end
+          item
+            EditButtons = <>
+            FieldName = '01.5'
+            Footers = <>
+          end
+          item
+            EditButtons = <>
+            FieldName = '02.0'
+            Footers = <>
+          end
+          item
+            EditButtons = <>
+            FieldName = '02.5'
+            Footers = <>
+          end
+          item
+            EditButtons = <>
+            FieldName = '03.0'
+            Footers = <>
+          end
+          item
+            EditButtons = <>
+            FieldName = '03.5'
+            Footers = <>
+          end
+          item
+            EditButtons = <>
+            FieldName = '04.0'
+            Footers = <>
+          end
+          item
+            EditButtons = <>
+            FieldName = '04.5'
+            Footers = <>
+          end
+          item
+            EditButtons = <>
+            FieldName = '05.0'
+            Footers = <>
+          end
+          item
+            EditButtons = <>
+            FieldName = '05.5'
+            Footers = <>
+          end
+          item
+            EditButtons = <>
+            FieldName = '06.0'
+            Footers = <>
+          end
+          item
+            EditButtons = <>
+            FieldName = '06.5'
+            Footers = <>
+          end
+          item
+            EditButtons = <>
+            FieldName = '07.0'
+            Footers = <>
+          end
+          item
+            EditButtons = <>
+            FieldName = '07.5'
+            Footers = <>
+          end
+          item
+            EditButtons = <>
+            FieldName = '08.0'
+            Footers = <>
+          end
+          item
+            EditButtons = <>
+            FieldName = '08.5'
+            Footers = <>
+          end
+          item
+            EditButtons = <>
+            FieldName = '09.0'
+            Footers = <>
+          end
+          item
+            EditButtons = <>
+            FieldName = '09.5'
+            Footers = <>
+          end
+          item
+            EditButtons = <>
+            FieldName = '10.0'
+            Footers = <>
+          end
+          item
+            EditButtons = <>
+            FieldName = '10.5'
+            Footers = <>
+          end
+          item
+            EditButtons = <>
+            FieldName = '11.0'
+            Footers = <>
+          end
+          item
+            EditButtons = <>
+            FieldName = '11.5'
+            Footers = <>
+          end
+          item
+            EditButtons = <>
+            FieldName = '12.0'
+            Footers = <>
+          end
+          item
+            EditButtons = <>
+            FieldName = '12.5'
+            Footers = <>
+          end
+          item
+            EditButtons = <>
+            FieldName = '13.0'
+            Footers = <>
+          end
+          item
+            EditButtons = <>
+            FieldName = '13.5'
+            Footers = <>
+          end
+          item
+            EditButtons = <>
+            FieldName = '14.0'
+            Footers = <>
+          end
+          item
+            EditButtons = <>
+            FieldName = '14.5'
+            Footers = <>
+          end
+          item
+            EditButtons = <>
+            FieldName = '15.0'
+            Footers = <>
+          end
+          item
+            EditButtons = <>
+            FieldName = '15.5'
+            Footers = <>
+          end
+          item
+            EditButtons = <>
+            FieldName = '16.0'
+            Footers = <>
+          end
+          item
+            EditButtons = <>
+            FieldName = 'TotalQty'
+            Footers = <>
+          end>
+      end
+    end
+    object ts3: TTabSheet
+      Caption = 'CGradeReport'
+      ImageIndex = 5
+      object DBGridEh5: TDBGridEh
+        Left = 0
+        Top = 0
+        Width = 1134
+        Height = 476
+        Align = alClient
+        DataSource = DS6
+        Flat = False
+        FooterColor = clWindow
+        FooterFont.Charset = DEFAULT_CHARSET
+        FooterFont.Color = clWindowText
+        FooterFont.Height = -13
+        FooterFont.Name = 'MS Sans Serif'
+        FooterFont.Style = []
+        TabOrder = 0
+        TitleFont.Charset = DEFAULT_CHARSET
+        TitleFont.Color = clWindowText
+        TitleFont.Height = -13
+        TitleFont.Name = 'MS Sans Serif'
+        TitleFont.Style = []
+        Columns = <
+          item
+            EditButtons = <>
+            FieldName = 'DepMemo'
+            Footers = <>
+            Width = 105
+          end
+          item
+            EditButtons = <>
+            FieldName = 'InputDate'
+            Footers = <>
+            Width = 70
+          end
+          item
+            EditButtons = <>
+            FieldName = 'DefectSource'
+            Footers = <>
+            Width = 100
+          end
+          item
+            EditButtons = <>
+            FieldName = 'Grade'
+            Footers = <>
+            Width = 45
+          end
+          item
+            EditButtons = <>
+            FieldName = 'DDBH'
+            Footers = <>
+            Width = 90
+          end
+          item
+            EditButtons = <>
+            FieldName = 'StyleNo'
+            Footers = <>
+            Width = 70
+          end
+          item
+            EditButtons = <>
+            FieldName = 'ColorCode'
+            Footers = <>
+            Width = 70
+          end
+          item
+            EditButtons = <>
+            FieldName = 'XieMing'
+            Footers = <>
+            Width = 150
+          end
+          item
+            EditButtons = <>
+            FieldName = 'VNSM2'
+            Footers = <>
+            Width = 200
+          end
+          item
+            EditButtons = <>
+            FieldName = 'TotalQty'
+            Footers = <>
+            Width = 60
+          end
+          item
+            EditButtons = <>
+            FieldName = 'RKNO'
+            Footers = <>
+          end>
+      end
+    end
   end
   object DS1: TDataSource
     DataSet = QInventory
@@ -2928,5 +3279,533 @@ object Inventory_BC: TInventory_BC
     DatabaseName = 'DB'
     Left = 121
     Top = 192
+  end
+  object QBReport: TQuery
+    DatabaseName = 'DB'
+    SQL.Strings = (
+      'WITH SearchData AS'
+      ''
+      '('
+      '    -- T'#39611' nh?ng m?t h'#36323'g c?nh?p kho trong kho?ng ng'#36615
+      '    SELECT DISTINCT'
+      '        KCRKS_BC.DDBH,'
+      '        KCRKS_BC.Grade,'
+      '        KCRK_BC.CFMDate,'
+      '        KCRKS_BC.DefectSource,'
+      '        BDepartment.DepMemo'
+      '    FROM KCRKS_BC'
+      '    INNER JOIN KCRK_BC ON KCRK_BC.RKNO = KCRKS_BC.RKNO'
+      '    INNER JOIN BDepartment on BDepartment.ID = KCRK_BC.DepID'
+      '    LEFT JOIN DDZL ON DDZL.DDBH = KCRKS_BC.DDBH'
+      '    WHERE (KCRK_BC.flowflag <> '#39'X'#39' OR KCRK_BC.flowflag IS NULL)'
+      '      AND KCRK_BC.GSBH = '#39'VDH'#39
+      '      AND DDZL.DDBH LIKE '#39'%'#39
+      '      AND DDZL.Article LIKE '#39'%'#39
+      '      AND KCRK_BC.CFMDate >= '#39'2026-12-01'#39
+      '      AND KCRK_BC.CFMDate < '#39'2026-12-04'#39
+      '),'
+      'StockData AS'
+      '('
+      '    -- To'#36323' b? l?ch s? nh?p kho'
+      '    SELECT'
+      '        KCRKS_BC.Grade,'
+      '        KCRKS_BC.DDBH,'
+      '        DDZL.Article,'
+      '        KCRKS_BC.Size,'
+      '        KCRKS_BC.Qty'
+      '    FROM KCRKS_BC'
+      '    INNER JOIN KCRK_BC ON KCRK_BC.RKNO = KCRKS_BC.RKNO'
+      '    LEFT JOIN DDZL ON DDZL.DDBH = KCRKS_BC.DDBH'
+      '    WHERE (KCRK_BC.flowflag <> '#39'X'#39' OR KCRK_BC.flowflag IS NULL)'
+      '      AND KCRK_BC.GSBH = '#39'VDH'#39
+      ''
+      '    UNION ALL'
+      ''
+      '    -- To'#36323' b? l?ch s? xu?t kho'
+      '    SELECT'
+      '        KCLLS_BC.Grade,'
+      '        KCLLS_BC.DDBH,'
+      '        DDZL.Article,'
+      '        KCLLS_BC.Size,'
+      '        KCLLS_BC.Qty * -1'
+      '    FROM KCLLS_BC'
+      '    INNER JOIN KCLL_BC ON KCLL_BC.LLNO = KCLLS_BC.LLNO'
+      '    LEFT JOIN DDZL ON DDZL.DDBH = KCLLS_BC.DDBH'
+      '    WHERE (KCLL_BC.flowflag <> '#39'X'#39' OR KCLL_BC.flowflag IS NULL)'
+      '      AND KCLL_BC.GSBH = '#39'VDH'#39
+      ')'
+      'SELECT'
+      '    NULL AS STT,'
+      '    KFZL.KFJC,'
+      '    S.DepMemo,'
+      '    CAST(S.CFMDate AS DATE) InputDate,'
+      '    DefectSource,'
+      '    T.Grade,'
+      '    T.DDBH,'
+      
+        '    LEFT(T.Article, CHARINDEX('#39'-'#39', T.Article + '#39'-'#39') - 1) AS Styl' +
+        'eNo,'
+      
+        'SUBSTRING(T.Article, CHARINDEX('#39'-'#39', T.Article + '#39'-'#39') + 1, LEN(T.' +
+        'Article)) AS ColorCode,'
+      '    XXZL.XieMing,'
+      '    XXZL.JiJie,'
+      
+        '    NULLIF(SUM(CASE WHEN T.Size = '#39'01.0'#39' THEN T.Qty END), 0) AS ' +
+        '[01.0],'
+      
+        '    NULLIF(SUM(CASE WHEN T.Size = '#39'01.5'#39' THEN T.Qty END), 0) AS ' +
+        '[01.5],'
+      
+        '    NULLIF(SUM(CASE WHEN T.Size = '#39'02.0'#39' THEN T.Qty END), 0) AS ' +
+        '[02.0],'
+      
+        '    NULLIF(SUM(CASE WHEN T.Size = '#39'02.5'#39' THEN T.Qty END), 0) AS ' +
+        '[02.5],'
+      
+        '    NULLIF(SUM(CASE WHEN T.Size = '#39'03.0'#39' THEN T.Qty END), 0) AS ' +
+        '[03.0],'
+      
+        '    NULLIF(SUM(CASE WHEN T.Size = '#39'03.5'#39' THEN T.Qty END), 0) AS ' +
+        '[03.5],'
+      
+        '    NULLIF(SUM(CASE WHEN T.Size = '#39'04.0'#39' THEN T.Qty END), 0) AS ' +
+        '[04.0],'
+      
+        '    NULLIF(SUM(CASE WHEN T.Size = '#39'04.5'#39' THEN T.Qty END), 0) AS ' +
+        '[04.5],'
+      
+        '    NULLIF(SUM(CASE WHEN T.Size = '#39'05.0'#39' THEN T.Qty END), 0) AS ' +
+        '[05.0],'
+      
+        '    NULLIF(SUM(CASE WHEN T.Size = '#39'05.5'#39' THEN T.Qty END), 0) AS ' +
+        '[05.5],'
+      
+        '    NULLIF(SUM(CASE WHEN T.Size = '#39'06.0'#39' THEN T.Qty END), 0) AS ' +
+        '[06.0],'
+      
+        '    NULLIF(SUM(CASE WHEN T.Size = '#39'06.5'#39' THEN T.Qty END), 0) AS ' +
+        '[06.5],'
+      
+        '    NULLIF(SUM(CASE WHEN T.Size = '#39'07.0'#39' THEN T.Qty END), 0) AS ' +
+        '[07.0],'
+      
+        '    NULLIF(SUM(CASE WHEN T.Size = '#39'07.5'#39' THEN T.Qty END), 0) AS ' +
+        '[07.5],'
+      
+        '    NULLIF(SUM(CASE WHEN T.Size = '#39'08.0'#39' THEN T.Qty END), 0) AS ' +
+        '[08.0],'
+      
+        '    NULLIF(SUM(CASE WHEN T.Size = '#39'08.5'#39' THEN T.Qty END), 0) AS ' +
+        '[08.5],'
+      
+        '    NULLIF(SUM(CASE WHEN T.Size = '#39'09.0'#39' THEN T.Qty END), 0) AS ' +
+        '[09.0],'
+      
+        '    NULLIF(SUM(CASE WHEN T.Size = '#39'09.5'#39' THEN T.Qty END), 0) AS ' +
+        '[09.5],'
+      
+        '    NULLIF(SUM(CASE WHEN T.Size = '#39'10.0'#39' THEN T.Qty END), 0) AS ' +
+        '[10.0],'
+      
+        '    NULLIF(SUM(CASE WHEN T.Size = '#39'10.5'#39' THEN T.Qty END), 0) AS ' +
+        '[10.5],'
+      
+        '    NULLIF(SUM(CASE WHEN T.Size = '#39'11.0'#39' THEN T.Qty END), 0) AS ' +
+        '[11.0],'
+      
+        '    NULLIF(SUM(CASE WHEN T.Size = '#39'11.5'#39' THEN T.Qty END), 0) AS ' +
+        '[11.5],'
+      
+        '    NULLIF(SUM(CASE WHEN T.Size = '#39'12.0'#39' THEN T.Qty END), 0) AS ' +
+        '[12.0],'
+      
+        '    NULLIF(SUM(CASE WHEN T.Size = '#39'12.5'#39' THEN T.Qty END), 0) AS ' +
+        '[12.5],'
+      
+        '    NULLIF(SUM(CASE WHEN T.Size = '#39'13.0'#39' THEN T.Qty END), 0) AS ' +
+        '[13.0],'
+      
+        '    NULLIF(SUM(CASE WHEN T.Size = '#39'13.5'#39' THEN T.Qty END), 0) AS ' +
+        '[13.5],'
+      
+        '    NULLIF(SUM(CASE WHEN T.Size = '#39'14.0'#39' THEN T.Qty END), 0) AS ' +
+        '[14.0],'
+      
+        '    NULLIF(SUM(CASE WHEN T.Size = '#39'14.5'#39' THEN T.Qty END), 0) AS ' +
+        '[14.5],'
+      
+        '    NULLIF(SUM(CASE WHEN T.Size = '#39'15.0'#39' THEN T.Qty END), 0) AS ' +
+        '[15.0],'
+      
+        '    NULLIF(SUM(CASE WHEN T.Size = '#39'15.5'#39' THEN T.Qty END), 0) AS ' +
+        '[15.5],'
+      
+        '    NULLIF(SUM(CASE WHEN T.Size = '#39'16.0'#39' THEN T.Qty END), 0) AS ' +
+        '[16.0],'
+      '    SUM(T.Qty) AS TotalQty'
+      'FROM StockData T'
+      'INNER JOIN SearchData S'
+      '    ON S.DDBH = T.DDBH'
+      '   AND S.Grade = T.Grade'
+      'LEFT JOIN DDZL ON DDZL.DDBH = T.DDBH'
+      'LEFT JOIN KFZL ON KFZL.KFDH = DDZL.KHBH'
+      
+        'LEFT JOIN XXZL ON XXZL.SheHao = DDZL.SheHao AND XXZL.XieXing = D' +
+        'DZL.XieXing'
+      'GROUP BY'
+      '    KFZL.KFJC,'
+      '    T.Grade,'
+      '    T.DDBH,'
+      '    LEFT(T.Article, CHARINDEX('#39'-'#39', T.Article + '#39'-'#39') - 1),'
+      
+        '    SUBSTRING(T.Article, CHARINDEX('#39'-'#39', T.Article + '#39'-'#39') + 1, LE' +
+        'N(T.Article)),'
+      '    S.DepMemo,'
+      '    CAST(S.CFMDate AS DATE),'
+      '    DefectSource,'
+      '    XXZL.XieMing,'
+      '    XXZL.JiJie'
+      'HAVING SUM(T.Qty) > 0'
+      'ORDER BY'
+      '    KFZL.KFJC,'
+      '    T.Grade,'
+      '    LEFT(T.Article, CHARINDEX('#39'-'#39', T.Article + '#39'-'#39') - 1),'
+      
+        '    SUBSTRING(T.Article, CHARINDEX('#39'-'#39', T.Article + '#39'-'#39') + 1, LE' +
+        'N(T.Article)),'
+      '    T.DDBH,'
+      '    S.DepMemo,'
+      '    CAST(S.CFMDate AS DATE),'
+      '    DefectSource,'
+      '    XXZL.XieMing,'
+      '    XXZL.JiJie;'
+      '')
+    Left = 284
+    Top = 164
+    object QBReportDepMemo: TStringField
+      FieldName = 'DepMemo'
+      FixedChar = True
+      Size = 50
+    end
+    object QBReportInputDate: TStringField
+      FieldName = 'InputDate'
+      FixedChar = True
+    end
+    object QBReportDefectSource: TStringField
+      FieldName = 'DefectSource'
+      FixedChar = True
+      Size = 30
+    end
+    object QBReportGrade: TStringField
+      FieldName = 'Grade'
+      FixedChar = True
+      Size = 1
+    end
+    object QBReportDDBH: TStringField
+      FieldName = 'DDBH'
+      FixedChar = True
+      Size = 15
+    end
+    object QBReportStyleNo: TStringField
+      FieldName = 'StyleNo'
+      FixedChar = True
+    end
+    object QBReportColorCode: TStringField
+      FieldName = 'ColorCode'
+      FixedChar = True
+    end
+    object QBReportXieMing: TStringField
+      FieldName = 'XieMing'
+      FixedChar = True
+      Size = 50
+    end
+    object QBReportJiJie: TStringField
+      FieldName = 'JiJie'
+      FixedChar = True
+    end
+    object QBReportBDEDesigner010: TFloatField
+      FieldName = '01.0'
+    end
+    object QBReportBDEDesigner015: TFloatField
+      FieldName = '01.5'
+    end
+    object QBReportBDEDesigner020: TFloatField
+      FieldName = '02.0'
+    end
+    object QBReportBDEDesigner025: TFloatField
+      FieldName = '02.5'
+    end
+    object QBReportBDEDesigner030: TFloatField
+      FieldName = '03.0'
+    end
+    object QBReportBDEDesigner035: TFloatField
+      FieldName = '03.5'
+    end
+    object QBReportBDEDesigner040: TFloatField
+      FieldName = '04.0'
+    end
+    object QBReportBDEDesigner045: TFloatField
+      FieldName = '04.5'
+    end
+    object QBReportBDEDesigner050: TFloatField
+      FieldName = '05.0'
+    end
+    object QBReportBDEDesigner055: TFloatField
+      FieldName = '05.5'
+    end
+    object QBReportBDEDesigner060: TFloatField
+      FieldName = '06.0'
+    end
+    object QBReportBDEDesigner065: TFloatField
+      FieldName = '06.5'
+    end
+    object QBReportBDEDesigner070: TFloatField
+      FieldName = '07.0'
+    end
+    object QBReportBDEDesigner075: TFloatField
+      FieldName = '07.5'
+    end
+    object QBReportBDEDesigner080: TFloatField
+      FieldName = '08.0'
+    end
+    object QBReportBDEDesigner085: TFloatField
+      FieldName = '08.5'
+    end
+    object QBReportBDEDesigner090: TFloatField
+      FieldName = '09.0'
+    end
+    object QBReportBDEDesigner095: TFloatField
+      FieldName = '09.5'
+    end
+    object QBReportBDEDesigner100: TFloatField
+      FieldName = '10.0'
+    end
+    object QBReportBDEDesigner105: TFloatField
+      FieldName = '10.5'
+    end
+    object QBReportBDEDesigner110: TFloatField
+      FieldName = '11.0'
+    end
+    object QBReportBDEDesigner115: TFloatField
+      FieldName = '11.5'
+    end
+    object QBReportBDEDesigner120: TFloatField
+      FieldName = '12.0'
+    end
+    object QBReportBDEDesigner125: TFloatField
+      FieldName = '12.5'
+    end
+    object QBReportBDEDesigner130: TFloatField
+      FieldName = '13.0'
+    end
+    object QBReportBDEDesigner135: TFloatField
+      FieldName = '13.5'
+    end
+    object QBReportBDEDesigner140: TFloatField
+      FieldName = '14.0'
+    end
+    object QBReportBDEDesigner145: TFloatField
+      FieldName = '14.5'
+    end
+    object QBReportBDEDesigner150: TFloatField
+      FieldName = '15.0'
+    end
+    object QBReportBDEDesigner155: TFloatField
+      FieldName = '15.5'
+    end
+    object QBReportBDEDesigner160: TFloatField
+      FieldName = '16.0'
+    end
+    object QBReportTotalQty: TFloatField
+      FieldName = 'TotalQty'
+    end
+  end
+  object DS5: TDataSource
+    DataSet = QBReport
+    Left = 284
+    Top = 204
+  end
+  object SaveDialog: TSaveDialog
+    Left = 324
+    Top = 276
+  end
+  object QCReport: TQuery
+    DatabaseName = 'DB'
+    SQL.Strings = (
+      'WITH SearchData AS ('#10
+      '    SELECT DISTINCT'#10
+      '        KCRKS_BC.DDBH,'#10
+      '        KCRKS_BC.Grade,'#10
+      '        KCRKS_BC.DefectID,'#10
+      '        KCRK_BC.CFMDate,'#10
+      '        KCRKS_BC.DefectSource,'#10
+      '        QCBLYY.VNSM2,'#10
+      '        BDepartment.DepMemo,'#10
+      '        KCRK_BC.RKNO'#10
+      '    FROM KCRKS_BC'#10
+      '    INNER JOIN KCRK_BC ON KCRK_BC.RKNO = KCRKS_BC.RKNO'#10
+      '    INNER JOIN BDepartment ON BDepartment.ID = KCRK_BC.DepID'#10
+      '    INNER JOIN QCBLYY ON QCBLYY.YYBH = KCRKS_BC.DefectID'#10
+      '    LEFT JOIN DDZL ON DDZL.DDBH = KCRKS_BC.DDBH'#10
+      '    WHERE (KCRK_BC.flowflag <> '#39'X'#39' OR KCRK_BC.flowflag IS NULL)'#10
+      '      AND KCRK_BC.GSBH = '#39'VDH'#39#10
+      '      AND DDZL.DDBH LIKE '#39'%'#39#10
+      '      AND DDZL.Article LIKE '#39'%'#39#10
+      '      AND KCRK_BC.CFMDate >= '#39'2026-12-01'#39#10
+      '      AND KCRK_BC.CFMDate < '#39'2026-12-18'#39#10
+      '      AND KCRKS_BC.Grade = '#39'C'#39#10
+      '),'#10
+      'StockData AS ('#10
+      '    SELECT'#10
+      '        Grade,'#10
+      '        DDBH,'#10
+      '        DefectID,'#10
+      '        Article,'#10
+      '        SUM(Qty) AS TotalQty'#10
+      '    FROM ('#10
+      '        -- Nhap kho'#10
+      '        SELECT'#10
+      '            KCRKS_BC.Grade,'#10
+      '            KCRKS_BC.DDBH,'#10
+      '            KCRKS_BC.DefectID,'#10
+      '            DDZL.Article,'#10
+      '            KCRKS_BC.Qty'#10
+      '        FROM KCRKS_BC'#10
+      '        INNER JOIN KCRK_BC ON KCRK_BC.RKNO = KCRKS_BC.RKNO'#10
+      '        LEFT JOIN DDZL ON DDZL.DDBH = KCRKS_BC.DDBH'#10
+      
+        '        WHERE (KCRK_BC.flowflag <> '#39'X'#39' OR KCRK_BC.flowflag IS NU' +
+        'LL)'#10
+      '          AND KCRK_BC.GSBH = '#39'VDH'#39#10
+      #10
+      '        UNION ALL'#10
+      #10
+      '        -- Xuat kho'#10
+      '        SELECT'#10
+      '            KCLLS_BC.Grade,'#10
+      '            KCLLS_BC.DDBH,'#10
+      '            KCLLS_BC.DefectID,'#10
+      '            DDZL.Article,'#10
+      '            KCLLS_BC.Qty * -1'#10
+      '        FROM KCLLS_BC'#10
+      '        INNER JOIN KCLL_BC ON KCLL_BC.LLNO = KCLLS_BC.LLNO'#10
+      '        LEFT JOIN DDZL ON DDZL.DDBH = KCLLS_BC.DDBH'#10
+      
+        '        WHERE (KCLL_BC.flowflag <> '#39'X'#39' OR KCLL_BC.flowflag IS NU' +
+        'LL)'#10
+      '          AND KCLL_BC.GSBH = '#39'VDH'#39#10
+      '    ) X'#10
+      '    GROUP BY'#10
+      '        Grade,'#10
+      '        DDBH,'#10
+      '        DefectID,'#10
+      '        Article'#10
+      ')'#10
+      'SELECT'#10
+      '    NULL AS STT,'#10
+      '    KFZL.KFJC,'#10
+      '    S.RKNO,'#10
+      '    S.DepMemo,'#10
+      '    CAST(S.CFMDate AS DATE) AS InputDate,'#10
+      '    S.DefectSource,'#10
+      '    T.DefectID,'#10
+      '    T.Grade,'#10
+      '    T.DDBH,'#10
+      
+        '    LEFT(T.Article, CHARINDEX('#39'-'#39', T.Article + '#39'-'#39') - 1) AS Styl' +
+        'eNo,'#10
+      
+        '    SUBSTRING(T.Article, CHARINDEX('#39'-'#39', T.Article + '#39'-'#39') + 1, LE' +
+        'N(T.Article)) AS ColorCode,'#10
+      '    XXZL.XieMing,'#10
+      '    XXZL.JiJie,'#10
+      '    S.VNSM2,'#10
+      '    T.TotalQty'#10
+      'FROM StockData T'#10
+      'INNER JOIN SearchData S'#10
+      '    ON S.DDBH = T.DDBH'#10
+      '   AND S.Grade = T.Grade'#10
+      '   AND S.DefectID = T.DefectID'#10
+      'LEFT JOIN DDZL ON DDZL.DDBH = T.DDBH'#10
+      'LEFT JOIN KFZL ON KFZL.KFDH = DDZL.KHBH'#10
+      'LEFT JOIN XXZL ON XXZL.SheHao = DDZL.SheHao'#10
+      '              AND XXZL.XieXing = DDZL.XieXing'#10
+      'WHERE T.TotalQty > 0'#10
+      'ORDER BY'#10
+      '    KFZL.KFJC,'#10
+      '    S.RKNO,'#10
+      '    T.Grade,'#10
+      '    StyleNo,'#10
+      '    ColorCode,'#10
+      '    T.DDBH,'#10
+      '    T.DefectID,'#10
+      '    S.DepMemo,'#10
+      '    InputDate,'#10
+      '    S.DefectSource,'#10
+      '    XXZL.XieMing,'#10
+      '    XXZL.JiJie,'#10
+      '    S.VNSM2;')
+    Left = 324
+    Top = 164
+    object QCReportDepMemo: TStringField
+      FieldName = 'DepMemo'
+      FixedChar = True
+      Size = 50
+    end
+    object QCReportInputDate: TStringField
+      FieldName = 'InputDate'
+      FixedChar = True
+    end
+    object QCReportDefectSource: TStringField
+      FieldName = 'DefectSource'
+      FixedChar = True
+      Size = 30
+    end
+    object QCReportGrade: TStringField
+      FieldName = 'Grade'
+      FixedChar = True
+      Size = 1
+    end
+    object QCReportDDBH: TStringField
+      FieldName = 'DDBH'
+      FixedChar = True
+      Size = 15
+    end
+    object QCReportStyleNo: TStringField
+      FieldName = 'StyleNo'
+      FixedChar = True
+    end
+    object QCReportColorCode: TStringField
+      FieldName = 'ColorCode'
+      FixedChar = True
+    end
+    object QCReportXieMing: TStringField
+      FieldName = 'XieMing'
+      FixedChar = True
+      Size = 50
+    end
+    object QCReportJiJie: TStringField
+      FieldName = 'JiJie'
+      FixedChar = True
+    end
+    object QCReportVNSM2: TStringField
+      FieldName = 'VNSM2'
+      FixedChar = True
+      Size = 255
+    end
+    object QCReportTotalQty: TFloatField
+      FieldName = 'TotalQty'
+    end
+    object QCReportRKNO: TStringField
+      FieldName = 'RKNO'
+      FixedChar = True
+      Size = 15
+    end
+  end
+  object DS6: TDataSource
+    DataSet = QCReport
+    Left = 324
+    Top = 204
   end
 end

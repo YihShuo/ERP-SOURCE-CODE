@@ -81,6 +81,7 @@ begin
     Exit;
   end;
 
+  StockIn_BC.QKCRKS.Edit;
   StockIn_BC.QKCRKS.FieldByName('DDBH').Value := Query1.FieldByName('DDBH').AsString;
   StockIn_BC.QKCRKS.FieldByName('Article').Value := Query1.FieldByName('Article').AsString;
   StockIn_BC.QKCRKS.FieldByName('XieMing').Value := Query1.FieldByName('XieMing').AsString;

@@ -1,6 +1,6 @@
 object main: Tmain
-  Left = 476
-  Top = 112
+  Left = 307
+  Top = 139
   Width = 1279
   Height = 673
   Caption = ' '

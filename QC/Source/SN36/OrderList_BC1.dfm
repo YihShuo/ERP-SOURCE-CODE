@@ -1,6 +1,6 @@
 object OrderList_BC: TOrderList_BC
-  Left = 558
-  Top = 243
+  Left = 553
+  Top = 292
   Width = 718
   Height = 411
   Caption = 'OrderList_BC'

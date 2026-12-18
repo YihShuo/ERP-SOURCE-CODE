@@ -315,7 +315,7 @@ object StockIn_BC: TStockIn_BC
     Top = 193
     Width = 1656
     Height = 337
-    ActivePage = TabSheet2
+    ActivePage = TabSheet3
     Align = alClient
     TabOrder = 1
     OnChange = PC1Change
@@ -356,7 +356,7 @@ object StockIn_BC: TStockIn_BC
             Footers = <>
             ReadOnly = True
             Title.Caption = #20837#24235#21934#34399'|List No'
-            Width = 120
+            Width = 100
           end
           item
             ButtonStyle = cbsNone
@@ -383,7 +383,7 @@ object StockIn_BC: TStockIn_BC
             Footers = <>
             ReadOnly = True
             Title.Caption = #29983#29986#21934#20301#21517#31281'|Dep Name'
-            Width = 100
+            Width = 105
           end
           item
             Color = cl3DLight
@@ -392,7 +392,7 @@ object StockIn_BC: TStockIn_BC
             Footers = <>
             ReadOnly = True
             Title.Caption = #29983#29986#21934#20301#21517#31281'|Dep Memo'
-            Width = 100
+            Width = 105
           end
           item
             Color = cl3DLight
@@ -421,7 +421,7 @@ object StockIn_BC: TStockIn_BC
             Footers = <>
             ReadOnly = True
             Title.Caption = #20351#29992#32773'|User ID'
-            Width = 80
+            Width = 60
           end
           item
             Color = cl3DLight
@@ -490,7 +490,7 @@ object StockIn_BC: TStockIn_BC
             Footers = <>
             ReadOnly = True
             Title.Caption = #20837#24235#21934#34399'|List No'
-            Width = 120
+            Width = 100
           end
           item
             ButtonStyle = cbsNone
@@ -511,7 +511,7 @@ object StockIn_BC: TStockIn_BC
             FieldName = 'DDBH'
             Footers = <>
             Title.Caption = #35330#21934#32232#34399'|Order'
-            Width = 80
+            Width = 100
             OnEditButtonClick = DBGridEh2Columns6EditButtonClick
           end
           item
@@ -521,7 +521,7 @@ object StockIn_BC: TStockIn_BC
             Footers = <>
             ReadOnly = True
             Title.Caption = #23458#25142'PO|PO'
-            Width = 100
+            Width = 70
           end
           item
             Color = cl3DLight
@@ -530,7 +530,7 @@ object StockIn_BC: TStockIn_BC
             Footers = <>
             ReadOnly = True
             Title.Caption = #29986#21697#36039#26009'|SKU'
-            Width = 80
+            Width = 95
           end
           item
             Color = cl3DLight
@@ -710,7 +710,7 @@ object StockIn_BC: TStockIn_BC
             Footer.ValueType = fvtSum
             Footers = <>
             Title.Caption = #29986#21697#36039#26009'|Qty'
-            Width = 70
+            Width = 50
             OnUpdateData = DBGridEh2Columns13UpdateData
           end
           item
@@ -750,7 +750,7 @@ object StockIn_BC: TStockIn_BC
             Footers = <>
             ReadOnly = True
             Title.Caption = #20351#29992#32773'|UserID'
-            Width = 70
+            Width = 60
           end
           item
             Color = cl3DLight
@@ -771,6 +771,8 @@ object StockIn_BC: TStockIn_BC
               'L+R'
               'R'
               'L')
+            Title.Caption = 'ShoeSide'
+            Width = 65
           end
           item
             EditButtons = <>
@@ -855,7 +857,8 @@ object StockIn_BC: TStockIn_BC
             EditButtons = <>
             FieldName = 'RorL'
             Footers = <>
-            Width = 40
+            Title.Caption = 'ShoeSide'
+            Width = 65
           end
           item
             EditButtons = <>
@@ -872,12 +875,13 @@ object StockIn_BC: TStockIn_BC
             EditButtons = <>
             FieldName = 'YN'
             Footers = <>
+            Visible = False
           end
           item
             EditButtons = <>
             FieldName = 'VNSM2'
             Footers = <>
-            Title.Caption = 'VNSM'
+            Title.Caption = 'Defect Description'
             Width = 300
           end>
       end
@@ -890,7 +894,7 @@ object StockIn_BC: TStockIn_BC
         TabOrder = 1
         object lbl1: TLabel
           Left = 8
-          Top = 12
+          Top = 16
           Width = 61
           Height = 16
           Caption = 'User Date'
@@ -903,7 +907,7 @@ object StockIn_BC: TStockIn_BC
         end
         object lbl2: TLabel
           Left = 168
-          Top = 16
+          Top = 20
           Width = 9
           Height = 16
           Caption = '~'
@@ -915,11 +919,11 @@ object StockIn_BC: TStockIn_BC
           ParentFont = False
         end
         object Label10: TLabel
-          Left = 730
+          Left = 682
           Top = 16
-          Width = 29
+          Width = 32
           Height = 16
-          Caption = 'SIZE'
+          Caption = 'SIZE:'
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
           Font.Height = -13
@@ -928,11 +932,11 @@ object StockIn_BC: TStockIn_BC
           ParentFont = False
         end
         object Label11: TLabel
-          Left = 826
+          Left = 778
           Top = 16
-          Width = 20
+          Width = 23
           Height = 16
-          Caption = 'Qty'
+          Caption = 'Qty:'
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
           Font.Height = -13
@@ -955,7 +959,7 @@ object StockIn_BC: TStockIn_BC
         end
         object dtp3: TDateTimePicker
           Left = 72
-          Top = 8
+          Top = 12
           Width = 94
           Height = 24
           Date = 44908.454956006940000000
@@ -965,7 +969,7 @@ object StockIn_BC: TStockIn_BC
         end
         object dtp4: TDateTimePicker
           Left = 182
-          Top = 8
+          Top = 12
           Width = 97
           Height = 24
           Date = 44908.454956006940000000
@@ -984,7 +988,7 @@ object StockIn_BC: TStockIn_BC
         end
         object chk1: TCheckBox
           Left = 288
-          Top = 11
+          Top = 16
           Width = 105
           Height = 17
           Caption = 'Not Submitted'
@@ -993,7 +997,7 @@ object StockIn_BC: TStockIn_BC
           TabOrder = 3
         end
         object btn2: TButton
-          Left = 919
+          Left = 863
           Top = 7
           Width = 75
           Height = 30
@@ -1002,7 +1006,7 @@ object StockIn_BC: TStockIn_BC
           OnClick = btn2Click
         end
         object Edit1: TEdit
-          Left = 768
+          Left = 720
           Top = 12
           Width = 49
           Height = 24
@@ -1015,7 +1019,7 @@ object StockIn_BC: TStockIn_BC
           TabOrder = 5
         end
         object btn3: TButton
-          Left = 999
+          Left = 951
           Top = 7
           Width = 75
           Height = 30
@@ -1025,7 +1029,7 @@ object StockIn_BC: TStockIn_BC
           OnClick = btn3Click
         end
         object Edit2: TEdit
-          Left = 856
+          Left = 808
           Top = 12
           Width = 49
           Height = 24
@@ -1734,6 +1738,7 @@ object StockIn_BC: TStockIn_BC
       Top = 4
       Width = 118
       Height = 24
+      CharCase = ecUpperCase
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
       Font.Height = -13

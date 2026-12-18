@@ -928,6 +928,14 @@ begin
     Active := true;
   end;
 
+  with Qry_rupdate do
+  begin
+    Active := false;
+    RequestLive := false;
+    CachedUpdates := false;
+    Active := true;
+  end;
+
   DBGridEh2.Columns[1].ButtonStyle := cbsNone;
   DBGridEh2.Columns[2].ButtonStyle := cbsNone;
   DBGridEh2.Columns[8].ButtonStyle := cbsNone;

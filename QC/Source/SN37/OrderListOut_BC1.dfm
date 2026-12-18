@@ -490,6 +490,8 @@ object OrderListOut_BC: TOrderListOut_BC
             EditButtons = <>
             FieldName = 'RorL'
             Footers = <>
+            Title.Caption = 'ShoeSide'
+            Width = 65
           end>
       end
     end

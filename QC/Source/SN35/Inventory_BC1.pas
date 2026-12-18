@@ -12,7 +12,7 @@ type
     DS1: TDataSource;
     QInventory: TQuery;
     PC1: TPageControl;
-    TabSheet1: TTabSheet;
+    ts0: TTabSheet;
     TabSheet2: TTabSheet;
     TabSheet3: TTabSheet;
     DBGridEh1: TDBGridEh;
@@ -270,6 +270,70 @@ type
     Button11: TButton;
     btn1: TButton;
     QCheck: TQuery;
+    ts2: TTabSheet;
+    DBGridEh4: TDBGridEh;
+    QBReport: TQuery;
+    DTP0: TDateTimePicker;
+    Label11: TLabel;
+    DS5: TDataSource;
+    QBReportDepMemo: TStringField;
+    QBReportInputDate: TStringField;
+    QBReportDefectSource: TStringField;
+    QBReportGrade: TStringField;
+    QBReportDDBH: TStringField;
+    QBReportStyleNo: TStringField;
+    QBReportColorCode: TStringField;
+    QBReportXieMing: TStringField;
+    QBReportJiJie: TStringField;
+    QBReportBDEDesigner010: TFloatField;
+    QBReportBDEDesigner015: TFloatField;
+    QBReportBDEDesigner020: TFloatField;
+    QBReportBDEDesigner025: TFloatField;
+    QBReportBDEDesigner030: TFloatField;
+    QBReportBDEDesigner035: TFloatField;
+    QBReportBDEDesigner040: TFloatField;
+    QBReportBDEDesigner045: TFloatField;
+    QBReportBDEDesigner050: TFloatField;
+    QBReportBDEDesigner055: TFloatField;
+    QBReportBDEDesigner060: TFloatField;
+    QBReportBDEDesigner065: TFloatField;
+    QBReportBDEDesigner070: TFloatField;
+    QBReportBDEDesigner075: TFloatField;
+    QBReportBDEDesigner080: TFloatField;
+    QBReportBDEDesigner085: TFloatField;
+    QBReportBDEDesigner090: TFloatField;
+    QBReportBDEDesigner095: TFloatField;
+    QBReportBDEDesigner100: TFloatField;
+    QBReportBDEDesigner105: TFloatField;
+    QBReportBDEDesigner110: TFloatField;
+    QBReportBDEDesigner115: TFloatField;
+    QBReportBDEDesigner120: TFloatField;
+    QBReportBDEDesigner125: TFloatField;
+    QBReportBDEDesigner130: TFloatField;
+    QBReportBDEDesigner135: TFloatField;
+    QBReportBDEDesigner140: TFloatField;
+    QBReportBDEDesigner145: TFloatField;
+    QBReportBDEDesigner150: TFloatField;
+    QBReportBDEDesigner155: TFloatField;
+    QBReportBDEDesigner160: TFloatField;
+    QBReportTotalQty: TFloatField;
+    SaveDialog: TSaveDialog;
+    ts3: TTabSheet;
+    DBGridEh5: TDBGridEh;
+    QCReport: TQuery;
+    DS6: TDataSource;
+    QCReportDepMemo: TStringField;
+    QCReportInputDate: TStringField;
+    QCReportDefectSource: TStringField;
+    QCReportGrade: TStringField;
+    QCReportDDBH: TStringField;
+    QCReportStyleNo: TStringField;
+    QCReportColorCode: TStringField;
+    QCReportXieMing: TStringField;
+    QCReportJiJie: TStringField;
+    QCReportVNSM2: TStringField;
+    QCReportTotalQty: TFloatField;
+    QCReportRKNO: TStringField;
     procedure Button1Click(Sender: TObject);
     procedure B_ExitClick(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
@@ -290,6 +354,7 @@ type
                     Qty,RemainQty,updateQty:Double);
     procedure UpdateBCShoeMonth(KCYear,KCMonth,Grade,DDBH,Size,Carton_No,KCBH,Carton_No_old,KCBH_old:String;
                           Qty,updateQty:Double);
+    procedure PC1Change(Sender: TObject);
   private
     { Private declarations }
     procedure ReCalculateClosingStock(KCDate: TDate);
@@ -329,13 +394,17 @@ begin
     workflow := false;
 
   PC1.ActivePageIndex := 0;
-  Panel1.Height:=50;
-  
+  //Panel1.Height:=50;
+  Panel1.Height:=81;
+
   DTP1.Date := StartOfTheMonth(Date);
   DTP2.Date := EndOfTheMonth(Date);
   DTP3.Date := StartOfTheMonth(Date);
   DTP4.Date := EndOfTheMonth(Date);
+  DTP0.Date := Date;
   DTP5.Date := Date;
+  DBGridEh4.FrozenCols := 9;
+  DBGridEh1.FrozenCols := 5;
   Button7.Caption := 'Calculate Closing Stock Of [' + IntToStr(YearOf(DTP5.Date)) + '/' + Format('%.*d', [2, MonthOf(DTP5.Date)]) + ']';
 end;
 
@@ -366,7 +435,8 @@ begin
   end;
 
 
-  if PC1.ActivePageIndex=3 then
+  //if PC1.ActivePageIndex=3 then
+  if PC1.ActivePage = ts1 then
   begin
     with Qry_Carton do
     begin
@@ -508,8 +578,8 @@ begin
       SQL.Add('    LEFT JOIN KCRK_BC ON KCRK_BC.RKNO = KCRKS_BC.RKNO');
       SQL.Add('    LEFT JOIN DDZL ON DDZL.DDBH = KCRKS_BC.DDBH');
       SQL.Add('    WHERE (KCRK_BC.flowflag not in (''X'') or (KCRK_BC.flowflag is null)) and KCRK_BC.GSBH = ''' + main.Edit2.Text + '''');
-      SQL.Add('    AND CONVERT(VARCHAR, KCRK_BC.CFMDate, 111) BETWEEN ''' + FormatDateTime('yyyy/MM/dd', StartOfTheMonth(DTP5.Date)) + ''' AND ''' + FormatDateTime('yyyy/MM/dd HH:mm:ss', DTP5.Date) + '''');
-      //SQL.Add('    AND CONVERT(VARCHAR, KCRK_BC.CFMDate, 111) BETWEEN ''' + FormatDateTime('yyyy/MM/dd', StartOfTheMonth(DTP5.Date)) + ''' AND ''' + FormatDateTime('yyyy/MM/dd', DTP5.Date) + '''');
+      SQL.Add('    AND CONVERT(VARCHAR, KCRK_BC.CFMDate, 111) BETWEEN ''' + FormatDateTime('yyyy/MM/dd', StartOfTheMonth(DTP0.Date)) + ''' AND ''' + FormatDateTime('yyyy/MM/dd HH:mm:ss', DTP0.Date) + '''');
+      //SQL.Add('    AND CONVERT(VARCHAR, KCRK_BC.CFMDate, 111) BETWEEN ''' + FormatDateTime('yyyy/MM/dd', StartOfTheMonth(DTP0.Date)) + ''' AND ''' + FormatDateTime('yyyy/MM/dd', DTP0.Date) + '''');
       if (CB1.ItemIndex > 0) then
         SQL.Add('    AND KCRKS_BC.Grade = ''' + CB1.Text + '''');
       if (ED_SKU1.Text <> '') then
@@ -526,8 +596,8 @@ begin
       SQL.Add('    LEFT JOIN KCLL_BC ON KCLL_BC.LLNO = KCLLS_BC.LLNO');
       SQL.Add('    LEFT JOIN DDZL ON DDZL.DDBH = KCLLS_BC.DDBH');
       SQL.Add('    WHERE (KCLL_BC.flowflag not in (''X'') or (KCLL_BC.flowflag is null)) and KCLL_BC.GSBH = ''' + main.Edit2.Text + '''');
-      SQL.Add('    AND CONVERT(VARCHAR, KCLL_BC.CFMDate, 111) BETWEEN ''' + FormatDateTime('yyyy/MM/dd', StartOfTheMonth(DTP5.Date)) + ''' AND ''' + FormatDateTime('yyyy/MM/dd HH:mm:ss', DTP5.Date) + '''');
-      //SQL.Add('    AND CONVERT(VARCHAR, KCLL_BC.CFMDate, 111) BETWEEN ''' + FormatDateTime('yyyy/MM/dd', StartOfTheMonth(DTP5.Date)) + ''' AND ''' + FormatDateTime('yyyy/MM/dd', DTP5.Date) + '''');
+      SQL.Add('    AND CONVERT(VARCHAR, KCLL_BC.CFMDate, 111) BETWEEN ''' + FormatDateTime('yyyy/MM/dd', StartOfTheMonth(DTP0.Date)) + ''' AND ''' + FormatDateTime('yyyy/MM/dd HH:mm:ss', DTP0.Date) + '''');
+      //SQL.Add('    AND CONVERT(VARCHAR, KCLL_BC.CFMDate, 111) BETWEEN ''' + FormatDateTime('yyyy/MM/dd', StartOfTheMonth(DTP0.Date)) + ''' AND ''' + FormatDateTime('yyyy/MM/dd', DTP0.Date) + '''');
       if (CB1.ItemIndex > 0) then
         SQL.Add('    AND KCLLS_BC.Grade = ''' + CB1.Text + '''');
       if (ED_SKU1.Text <> '') then
@@ -658,7 +728,7 @@ begin
       Active := true;
     end
   end
-  else
+  else if PC1.ActivePage = ts0 then
   with QInventory do
   begin
     Active := false;
@@ -910,7 +980,7 @@ begin
       SQL.Add('      AND KCRKS_BC.Grade = ''' + CB1.Text + '''');
     SQL.Add('      AND DDZL.DDBH LIKE ''' + ED_Order.Text + '%'' ');
     SQL.Add('  AND DDZL.Article LIKE ''' + ED_SKU1.Text + '%''');
-    SQL.Add('      AND KCRK_BC.CFMDate < ''' + FormatDateTime('yyyy/MM/dd', DTP5.Date + 1) + '''');
+    SQL.Add('      AND KCRK_BC.CFMDate < ''' + FormatDateTime('yyyy/MM/dd', DTP0.Date + 1) + '''');
 
     SQL.Add('    UNION ALL');
 
@@ -926,7 +996,7 @@ begin
       SQL.Add('      AND KCLLS_BC.Grade = ''' + CB1.Text + '''');
     SQL.Add('      AND DDZL.DDBH LIKE ''' + ED_Order.Text + '%'' ');
     SQL.Add('  AND DDZL.Article LIKE ''' + ED_SKU1.Text + '%''');
-    SQL.Add('      AND KCLL_BC.CFMDate < ''' + FormatDateTime('yyyy/MM/dd', DTP5.Date + 1) + '''');
+    SQL.Add('      AND KCLL_BC.CFMDate < ''' + FormatDateTime('yyyy/MM/dd', DTP0.Date + 1) + '''');
 
     SQL.Add(') T');
     SQL.Add('LEFT JOIN DDZL ON DDZL.DDBH = T.DDBH');
@@ -936,7 +1006,230 @@ begin
     SQL.Add('HAVING SUM(Qty) > 0');
     SQL.Add('ORDER BY kfjc, T.Grade, T.Article, T.DDBH');
     Active := true;
-  end;
+  end else if PC1.ActivePage = ts2 then
+  begin
+  with QBReport do
+  begin
+    Close;
+    SQL.Clear;
+    SQL.Add('WITH SearchData AS (');
+    SQL.Add('    SELECT DISTINCT');
+    SQL.Add('        KCRKS_BC.DDBH,');
+    SQL.Add('        KCRKS_BC.Grade,');
+    SQL.Add('        KCRK_BC.CFMDate,');
+    SQL.Add('        KCRKS_BC.DefectSource,');
+    SQL.Add('        BDepartment.DepMemo');
+    SQL.Add('    FROM KCRKS_BC');
+    SQL.Add('    INNER JOIN KCRK_BC ON KCRK_BC.RKNO = KCRKS_BC.RKNO');
+    SQL.Add('    INNER JOIN BDepartment ON BDepartment.ID = KCRK_BC.DepID');
+    SQL.Add('    LEFT JOIN DDZL ON DDZL.DDBH = KCRKS_BC.DDBH');
+    SQL.Add('    WHERE (KCRK_BC.flowflag <> ''X'' OR KCRK_BC.flowflag IS NULL)');
+    SQL.Add('      AND KCRK_BC.GSBH = ''VDH''');
+    SQL.Add('      AND DDZL.DDBH LIKE ''' +Trim(ED_Order.Text)+ '%'' ');
+    SQL.Add('      AND DDZL.Article LIKE ''' +Trim(ED_SKU1.Text)+ '%'' ');
+    SQL.Add('      AND KCRK_BC.CFMDate >= ''' + FormatDateTime('yyyy-MM-dd', DTP0.Date) + '''');
+    SQL.Add('      AND KCRK_BC.CFMDate < ''' + FormatDateTime('yyyy-MM-dd', DTP5.Date + 1) + '''');
+    SQL.Add('      AND KCRKS_BC.Grade = ''B'' ');
+    SQL.Add('),');
+
+    SQL.Add('StockData AS (');
+    SQL.Add('    SELECT');
+    SQL.Add('        KCRKS_BC.Grade,');
+    SQL.Add('        KCRKS_BC.DDBH,');
+    SQL.Add('        DDZL.Article,');
+    SQL.Add('        KCRKS_BC.Size,');
+    SQL.Add('        KCRKS_BC.Qty');
+    SQL.Add('    FROM KCRKS_BC');
+    SQL.Add('    INNER JOIN KCRK_BC ON KCRK_BC.RKNO = KCRKS_BC.RKNO');
+    SQL.Add('    LEFT JOIN DDZL ON DDZL.DDBH = KCRKS_BC.DDBH');
+    SQL.Add('    WHERE (KCRK_BC.flowflag <> ''X'' OR KCRK_BC.flowflag IS NULL)');
+    SQL.Add('      AND KCRK_BC.GSBH = ''VDH''');
+
+    SQL.Add('    UNION ALL');
+
+    SQL.Add('    SELECT');
+    SQL.Add('        KCLLS_BC.Grade,');
+    SQL.Add('        KCLLS_BC.DDBH,');
+    SQL.Add('        DDZL.Article,');
+    SQL.Add('        KCLLS_BC.Size,');
+    SQL.Add('        KCLLS_BC.Qty * -1');
+    SQL.Add('    FROM KCLLS_BC');
+    SQL.Add('    INNER JOIN KCLL_BC ON KCLL_BC.LLNO = KCLLS_BC.LLNO');
+    SQL.Add('    LEFT JOIN DDZL ON DDZL.DDBH = KCLLS_BC.DDBH');
+    SQL.Add('    WHERE (KCLL_BC.flowflag <> ''X'' OR KCLL_BC.flowflag IS NULL)');
+    SQL.Add('      AND KCLL_BC.GSBH = ''VDH''');
+    SQL.Add(')');
+
+    SQL.Add('SELECT');
+    SQL.Add('    NULL AS STT,');
+    SQL.Add('    KFZL.KFJC,');
+    SQL.Add('    S.DepMemo,');
+    SQL.Add('    CAST(S.CFMDate AS DATE) AS InputDate,');
+    SQL.Add('    S.DefectSource,');
+    SQL.Add('    T.Grade,');
+    SQL.Add('    T.DDBH,');
+    SQL.Add('    LEFT(T.Article, CHARINDEX(''-'', T.Article + ''-'') - 1) AS StyleNo,');
+    SQL.Add('    SUBSTRING(T.Article, CHARINDEX(''-'', T.Article + ''-'') + 1, LEN(T.Article)) AS ColorCode,');
+    SQL.Add('    XXZL.XieMing,');
+    SQL.Add('    XXZL.JiJie,');
+
+    SQL.Add('    NULLIF(SUM(CASE WHEN T.Size = ''01.0'' THEN T.Qty END), 0) AS [01.0],');
+    SQL.Add('    NULLIF(SUM(CASE WHEN T.Size = ''01.5'' THEN T.Qty END), 0) AS [01.5],');
+    SQL.Add('    NULLIF(SUM(CASE WHEN T.Size = ''02.0'' THEN T.Qty END), 0) AS [02.0],');
+    SQL.Add('    NULLIF(SUM(CASE WHEN T.Size = ''02.5'' THEN T.Qty END), 0) AS [02.5],');
+    SQL.Add('    NULLIF(SUM(CASE WHEN T.Size = ''03.0'' THEN T.Qty END), 0) AS [03.0],');
+    SQL.Add('    NULLIF(SUM(CASE WHEN T.Size = ''03.5'' THEN T.Qty END), 0) AS [03.5],');
+    SQL.Add('    NULLIF(SUM(CASE WHEN T.Size = ''04.0'' THEN T.Qty END), 0) AS [04.0],');
+    SQL.Add('    NULLIF(SUM(CASE WHEN T.Size = ''04.5'' THEN T.Qty END), 0) AS [04.5],');
+    SQL.Add('    NULLIF(SUM(CASE WHEN T.Size = ''05.0'' THEN T.Qty END), 0) AS [05.0],');
+    SQL.Add('    NULLIF(SUM(CASE WHEN T.Size = ''05.5'' THEN T.Qty END), 0) AS [05.5],');
+    SQL.Add('    NULLIF(SUM(CASE WHEN T.Size = ''06.0'' THEN T.Qty END), 0) AS [06.0],');
+    SQL.Add('    NULLIF(SUM(CASE WHEN T.Size = ''06.5'' THEN T.Qty END), 0) AS [06.5],');
+    SQL.Add('    NULLIF(SUM(CASE WHEN T.Size = ''07.0'' THEN T.Qty END), 0) AS [07.0],');
+    SQL.Add('    NULLIF(SUM(CASE WHEN T.Size = ''07.5'' THEN T.Qty END), 0) AS [07.5],');
+    SQL.Add('    NULLIF(SUM(CASE WHEN T.Size = ''08.0'' THEN T.Qty END), 0) AS [08.0],');
+    SQL.Add('    NULLIF(SUM(CASE WHEN T.Size = ''08.5'' THEN T.Qty END), 0) AS [08.5],');
+    SQL.Add('    NULLIF(SUM(CASE WHEN T.Size = ''09.0'' THEN T.Qty END), 0) AS [09.0],');
+    SQL.Add('    NULLIF(SUM(CASE WHEN T.Size = ''09.5'' THEN T.Qty END), 0) AS [09.5],');
+    SQL.Add('    NULLIF(SUM(CASE WHEN T.Size = ''10.0'' THEN T.Qty END), 0) AS [10.0],');
+    SQL.Add('    NULLIF(SUM(CASE WHEN T.Size = ''10.5'' THEN T.Qty END), 0) AS [10.5],');
+    SQL.Add('    NULLIF(SUM(CASE WHEN T.Size = ''11.0'' THEN T.Qty END), 0) AS [11.0],');
+    SQL.Add('    NULLIF(SUM(CASE WHEN T.Size = ''11.5'' THEN T.Qty END), 0) AS [11.5],');
+    SQL.Add('    NULLIF(SUM(CASE WHEN T.Size = ''12.0'' THEN T.Qty END), 0) AS [12.0],');
+    SQL.Add('    NULLIF(SUM(CASE WHEN T.Size = ''12.5'' THEN T.Qty END), 0) AS [12.5],');
+    SQL.Add('    NULLIF(SUM(CASE WHEN T.Size = ''13.0'' THEN T.Qty END), 0) AS [13.0],');
+    SQL.Add('    NULLIF(SUM(CASE WHEN T.Size = ''13.5'' THEN T.Qty END), 0) AS [13.5],');
+    SQL.Add('    NULLIF(SUM(CASE WHEN T.Size = ''14.0'' THEN T.Qty END), 0) AS [14.0],');
+    SQL.Add('    NULLIF(SUM(CASE WHEN T.Size = ''14.5'' THEN T.Qty END), 0) AS [14.5],');
+    SQL.Add('    NULLIF(SUM(CASE WHEN T.Size = ''15.0'' THEN T.Qty END), 0) AS [15.0],');
+    SQL.Add('    NULLIF(SUM(CASE WHEN T.Size = ''15.5'' THEN T.Qty END), 0) AS [15.5],');
+    SQL.Add('    NULLIF(SUM(CASE WHEN T.Size = ''16.0'' THEN T.Qty END), 0) AS [16.0],');
+    SQL.Add('    SUM(T.Qty) AS TotalQty');
+
+    SQL.Add('FROM StockData T');
+    SQL.Add('INNER JOIN SearchData S ON S.DDBH = T.DDBH AND S.Grade = T.Grade');
+    SQL.Add('LEFT JOIN DDZL ON DDZL.DDBH = T.DDBH');
+    SQL.Add('LEFT JOIN KFZL ON KFZL.KFDH = DDZL.KHBH');
+    SQL.Add('LEFT JOIN XXZL ON XXZL.SheHao = DDZL.SheHao AND XXZL.XieXing = DDZL.XieXing');
+
+    SQL.Add('GROUP BY');
+    SQL.Add('    KFZL.KFJC,');
+    SQL.Add('    T.Grade,');
+    SQL.Add('    T.DDBH,');
+    SQL.Add('    LEFT(T.Article, CHARINDEX(''-'', T.Article + ''-'') - 1),');
+    SQL.Add('    SUBSTRING(T.Article, CHARINDEX(''-'', T.Article + ''-'') + 1, LEN(T.Article)),');
+    SQL.Add('    S.DepMemo,');
+    SQL.Add('    CAST(S.CFMDate AS DATE),');
+    SQL.Add('    S.DefectSource,');
+    SQL.Add('    XXZL.XieMing,');
+    SQL.Add('    XXZL.JiJie');
+
+    SQL.Add('HAVING SUM(T.Qty) > 0');
+
+    SQL.Add('ORDER BY');
+    SQL.Add('    KFZL.KFJC,');
+    SQL.Add('    T.Grade,');
+    SQL.Add('    LEFT(T.Article, CHARINDEX(''-'', T.Article + ''-'') - 1),');
+    SQL.Add('    SUBSTRING(T.Article, CHARINDEX(''-'', T.Article + ''-'') + 1, LEN(T.Article)),');
+    SQL.Add('    T.DDBH,');
+    SQL.Add('    S.DepMemo,');
+    SQL.Add('    CAST(S.CFMDate AS DATE),');
+    SQL.Add('    S.DefectSource,');
+    SQL.Add('    XXZL.XieMing,');
+    SQL.Add('    XXZL.JiJie');
+
+    Open;
+  end
+  end else if PC1.ActivePage = ts3 then
+  begin
+  with QCReport do
+  begin
+    Close;
+    SQL.Clear;
+
+    SQL.Add('WITH SearchData AS (');
+    SQL.Add('    SELECT DISTINCT');
+    SQL.Add('        KCRKS_BC.DDBH,');
+    SQL.Add('        KCRKS_BC.Grade,');
+    SQL.Add('        KCRKS_BC.DefectID,');
+    SQL.Add('        KCRK_BC.CFMDate,');
+    SQL.Add('        KCRKS_BC.DefectSource,');
+    SQL.Add('        QCBLYY.VNSM2,');
+    SQL.Add('        BDepartment.DepMemo, KCRK_BC.RKNO ');
+    SQL.Add('    FROM KCRKS_BC');
+    SQL.Add('    INNER JOIN KCRK_BC ON KCRK_BC.RKNO = KCRKS_BC.RKNO');
+    SQL.Add('    INNER JOIN BDepartment ON BDepartment.ID = KCRK_BC.DepID');
+    SQL.Add('    INNER JOIN QCBLYY ON QCBLYY.YYBH = KCRKS_BC.DefectID');
+    SQL.Add('    LEFT JOIN DDZL ON DDZL.DDBH = KCRKS_BC.DDBH');
+    SQL.Add('    WHERE (KCRK_BC.flowflag <> ''X'' OR KCRK_BC.flowflag IS NULL)');
+    SQL.Add('      AND KCRK_BC.GSBH = ''VDH''');
+    SQL.Add('      AND DDZL.DDBH LIKE ''' +Trim(ED_Order.Text)+ '%'' ');
+    SQL.Add('      AND DDZL.Article LIKE ''' +Trim(ED_SKU1.Text)+ '%'' ');
+    SQL.Add('      AND KCRK_BC.CFMDate >= ''' + FormatDateTime('yyyy-MM-dd', DTP0.Date) + '''');
+    SQL.Add('      AND KCRK_BC.CFMDate < ''' + FormatDateTime('yyyy-MM-dd', DTP5.Date + 1) + '''');
+    SQL.Add('      AND KCRKS_BC.Grade = ''C''');
+    SQL.Add('),');
+    SQL.Add('StockData AS (');
+    SQL.Add('    SELECT Grade, DDBH, DefectID, Article, SUM(Qty) AS TotalQty');
+    SQL.Add('    FROM (');
+    SQL.Add('        SELECT');
+    SQL.Add('            KCRKS_BC.Grade,');
+    SQL.Add('            KCRKS_BC.DDBH,');
+    SQL.Add('            KCRKS_BC.DefectID,');
+    SQL.Add('            DDZL.Article,');
+    SQL.Add('            KCRKS_BC.Qty');
+    SQL.Add('        FROM KCRKS_BC');
+    SQL.Add('        INNER JOIN KCRK_BC ON KCRK_BC.RKNO = KCRKS_BC.RKNO');
+    SQL.Add('        LEFT JOIN DDZL ON DDZL.DDBH = KCRKS_BC.DDBH');
+    SQL.Add('        WHERE (KCRK_BC.flowflag <> ''X'' OR KCRK_BC.flowflag IS NULL)');
+    SQL.Add('          AND KCRK_BC.GSBH = ''VDH''');
+
+    SQL.Add('        UNION ALL');
+
+    SQL.Add('        SELECT');
+    SQL.Add('            KCLLS_BC.Grade,');
+    SQL.Add('            KCLLS_BC.DDBH,');
+    SQL.Add('            KCLLS_BC.DefectID,');
+    SQL.Add('            DDZL.Article,');
+    SQL.Add('            KCLLS_BC.Qty * -1');
+    SQL.Add('        FROM KCLLS_BC');
+    SQL.Add('        INNER JOIN KCLL_BC ON KCLL_BC.LLNO = KCLLS_BC.LLNO');
+    SQL.Add('        LEFT JOIN DDZL ON DDZL.DDBH = KCLLS_BC.DDBH');
+    SQL.Add('        WHERE (KCLL_BC.flowflag <> ''X'' OR KCLL_BC.flowflag IS NULL)');
+    SQL.Add('          AND KCLL_BC.GSBH = ''VDH''');
+    SQL.Add('    ) X');
+    SQL.Add('    GROUP BY Grade, DDBH, DefectID, Article');
+    SQL.Add(')');
+    SQL.Add('SELECT');
+    SQL.Add('    NULL AS STT,');
+    SQL.Add('    KFZL.KFJC, S.RKNO, ');
+    SQL.Add('    S.DepMemo,');
+    SQL.Add('    CAST(S.CFMDate AS DATE) AS InputDate,');
+    SQL.Add('    S.DefectSource,');
+    SQL.Add('    T.DefectID,');
+    SQL.Add('    T.Grade,');
+    SQL.Add('    T.DDBH,');
+    SQL.Add('    LEFT(T.Article, CHARINDEX(''-'', T.Article + ''-'') - 1) AS StyleNo,');
+    SQL.Add('    SUBSTRING(T.Article, CHARINDEX(''-'', T.Article + ''-'') + 1, LEN(T.Article)) AS ColorCode,');
+    SQL.Add('    XXZL.XieMing,');
+    SQL.Add('    XXZL.JiJie,');
+    SQL.Add('    S.VNSM2,');
+    SQL.Add('    T.TotalQty');
+    SQL.Add('FROM StockData T');
+    SQL.Add('INNER JOIN SearchData S ON S.DDBH = T.DDBH');
+    SQL.Add('    AND S.Grade = T.Grade');
+    SQL.Add('    AND S.DefectID = T.DefectID');
+    SQL.Add('LEFT JOIN DDZL ON DDZL.DDBH = T.DDBH');
+    SQL.Add('LEFT JOIN KFZL ON KFZL.KFDH = DDZL.KHBH');
+    SQL.Add('LEFT JOIN XXZL ON XXZL.SheHao = DDZL.SheHao');
+    SQL.Add('    AND XXZL.XieXing = DDZL.XieXing');
+    SQL.Add('WHERE T.TotalQty > 0');
+    SQL.Add('ORDER BY KFZL.KFJC, S.RKNO, T.Grade, StyleNo, ColorCode, T.DDBH,');
+    SQL.Add('    T.DefectID, S.DepMemo, InputDate, S.DefectSource,');
+    SQL.Add('    XXZL.XieMing, XXZL.JiJie, S.VNSM2');
+    Open;
+  end
+  end
 end;
 
 procedure TInventory_BC.B_ExitClick(Sender: TObject);
@@ -947,18 +1240,20 @@ end;
 procedure TInventory_BC.Button2Click(Sender: TObject);
 var
   a: string;
-  eclApp, WorkBook: OleVariant;
+  eclApp, WorkBook, Worksheet, borderRange: OleVariant;
+  StartRow, InsertRow, Col: Integer;
+  DuongDanFile, SaveFile: string;
   i, j: integer;
   Q1:TQuery;
   DBG1: TDBGridEh;
 begin
-  if PC1.ActivePageIndex=0 then
-  begin   
+  if PC1.ActivePage = ts0 then
+  begin
     Q1:= QInventory;
     DBG1:=DBGridEh1;
   end
   else
-  begin           
+  begin
     Q1:= Qry_Carton;
     DBG1:=dbgrdh1;
   end;
@@ -996,6 +1291,175 @@ begin
     except on F:Exception do
       ShowMessage(F.Message);
     end;
+  end
+  else if PC1.ActivePage = ts2 then
+  begin
+  DuongDanFile := ExtractFilePath(ParamStr(0)) + 'B_GRADE.xlsx';
+
+  StartRow := 5;
+
+  SaveDialog := TSaveDialog.Create(nil);
+  try
+
+    SaveDialog.Filter := 'Excel Files (*.xlsx)|*.xlsx';
+    SaveDialog.DefaultExt := 'xlsx';
+    SaveDialog.FileName := 'B_GRADE_' + FormatDateTime('yyyy-mm-dd_hh-nn-ss', Now) + '.xlsx';
+    SaveDialog.Title := 'Chon noi luu file Excel moi';
+
+    if not SaveDialog.Execute then
+      Exit;
+
+    SaveFile := SaveDialog.FileName;
+  finally
+    SaveDialog.Free;
+  end;
+
+  eclApp := CreateOleObject('Excel.Application');
+
+  WorkBook := eclApp.WorkBooks.Open(DuongDanFile);
+  Worksheet := WorkBook.WorkSheets[1];
+
+  QBReport.First;
+  InsertRow := StartRow;
+
+  while not QBReport.Eof do
+  begin
+    Worksheet.Rows[Format('%d:%d', [InsertRow, InsertRow])].Insert;
+
+    borderRange := Worksheet.Range[Format('A%d:AR%d', [InsertRow, InsertRow])];
+    borderRange.Borders.LineStyle := 1;
+    borderRange.Borders.Weight := 2;
+
+
+    Worksheet.Cells[InsertRow, 3].Value := QBReport.FieldByName('DepMemo').AsString;
+    Worksheet.Cells[InsertRow, 4].Value := QBReport.FieldByName('DefectSource').AsString;
+    Worksheet.Cells[InsertRow, 5].Value := FormatDateTime('dd/mm/yyyy', QBReport.FieldByName('InputDate').AsDateTime);
+    Worksheet.Cells[InsertRow, 6].Value := QBReport.FieldByName('DDBH').AsString;
+    Worksheet.Cells[InsertRow, 7].Value := QBReport.FieldByName('XieMing').AsString;
+    Worksheet.Cells[InsertRow, 8].Value := QBReport.FieldByName('StyleNo').AsString;
+    Worksheet.Cells[InsertRow, 9].Value := QBReport.FieldByName('ColorCode').AsString;
+    Worksheet.Cells[InsertRow, 10].Value := QBReport.FieldByName('JiJie').AsString;
+    Worksheet.Cells[InsertRow, 11].Value := QBReport.FieldByName('TotalQty').AsString;
+    Worksheet.Cells[InsertRow, 13].Value := QBReport.FieldByName('01.0').AsString;
+    Worksheet.Cells[InsertRow, 14].Value := QBReport.FieldByName('01.5').AsString;
+    Worksheet.Cells[InsertRow, 15].Value := QBReport.FieldByName('02.0').AsString;
+    Worksheet.Cells[InsertRow, 16].Value := QBReport.FieldByName('02.5').AsString;
+    Worksheet.Cells[InsertRow, 17].Value := QBReport.FieldByName('03.0').AsString;
+    Worksheet.Cells[InsertRow, 18].Value := QBReport.FieldByName('03.5').AsString;
+    Worksheet.Cells[InsertRow, 19].Value := QBReport.FieldByName('04.0').AsString;
+    Worksheet.Cells[InsertRow, 20].Value := QBReport.FieldByName('04.5').AsString;
+    Worksheet.Cells[InsertRow, 21].Value := QBReport.FieldByName('05.0').AsString;
+    Worksheet.Cells[InsertRow, 22].Value := QBReport.FieldByName('05.5').AsString;
+    Worksheet.Cells[InsertRow, 23].Value := QBReport.FieldByName('06.0').AsString;
+    Worksheet.Cells[InsertRow, 24].Value := QBReport.FieldByName('06.5').AsString;
+    Worksheet.Cells[InsertRow, 25].Value := QBReport.FieldByName('07.0').AsString;
+    Worksheet.Cells[InsertRow, 26].Value := QBReport.FieldByName('07.5').AsString;
+    Worksheet.Cells[InsertRow, 27].Value := QBReport.FieldByName('08.0').AsString;
+    Worksheet.Cells[InsertRow, 28].Value := QBReport.FieldByName('08.5').AsString;
+    Worksheet.Cells[InsertRow, 29].Value := QBReport.FieldByName('09.0').AsString;
+    Worksheet.Cells[InsertRow, 30].Value := QBReport.FieldByName('09.5').AsString;
+    Worksheet.Cells[InsertRow, 31].Value := QBReport.FieldByName('10.0').AsString;
+    Worksheet.Cells[InsertRow, 32].Value := QBReport.FieldByName('10.5').AsString;
+    Worksheet.Cells[InsertRow, 33].Value := QBReport.FieldByName('11.0').AsString;
+    Worksheet.Cells[InsertRow, 34].Value := QBReport.FieldByName('11.5').AsString;
+    Worksheet.Cells[InsertRow, 35].Value := QBReport.FieldByName('12.0').AsString;
+    Worksheet.Cells[InsertRow, 36].Value := QBReport.FieldByName('12.5').AsString;
+    Worksheet.Cells[InsertRow, 37].Value := QBReport.FieldByName('13.0').AsString;
+    Worksheet.Cells[InsertRow, 38].Value := QBReport.FieldByName('13.5').AsString;
+    Worksheet.Cells[InsertRow, 39].Value := QBReport.FieldByName('14.0').AsString;
+    Worksheet.Cells[InsertRow, 40].Value := QBReport.FieldByName('14.5').AsString;
+    Worksheet.Cells[InsertRow, 41].Value := QBReport.FieldByName('15.0').AsString;
+    Worksheet.Cells[InsertRow, 42].Value := QBReport.FieldByName('15.5').AsString;
+    Worksheet.Cells[InsertRow, 43].Value := QBReport.FieldByName('16.0').AsString;
+
+    Worksheet.Rows[InsertRow].AutoFit;
+
+    Inc(InsertRow);
+    QBReport.Next;
+  end;
+
+  Worksheet.Rows[Format('%d:%d', [InsertRow, InsertRow])].Delete;
+
+  //set header va loai file can in
+    Worksheet.PageSetup.PrintTitleRows := '$1:$4';
+    Worksheet.PageSetup.RightHeader := '&P / &N';
+    WorkBook.SaveAs(SaveFile);
+    ShowMessage('Duong dan Excel: ' + SaveFile);
+    eclApp.Visible := True;
+
+  eclApp := Unassigned;
+  WorkBook := Unassigned;
+  Worksheet := Unassigned;
+
+  end else if PC1.ActivePage = ts3 then
+  begin
+  DuongDanFile := ExtractFilePath(ParamStr(0)) + 'C_GRADE.xlsx';
+
+  StartRow := 5;
+
+  SaveDialog := TSaveDialog.Create(nil);
+  try
+
+    SaveDialog.Filter := 'Excel Files (*.xlsx)|*.xlsx';
+    SaveDialog.DefaultExt := 'xlsx';
+    SaveDialog.FileName := 'C_GRADE_' + FormatDateTime('yyyy-mm-dd_hh-nn-ss', Now) + '.xlsx';
+    SaveDialog.Title := 'Chon noi luu file Excel moi';
+
+    if not SaveDialog.Execute then
+      Exit;
+
+    SaveFile := SaveDialog.FileName;
+  finally
+    SaveDialog.Free;
+  end;
+
+  eclApp := CreateOleObject('Excel.Application');
+
+  WorkBook := eclApp.WorkBooks.Open(DuongDanFile);
+  Worksheet := WorkBook.WorkSheets[1];
+
+  QCReport.First;
+  InsertRow := StartRow;
+
+  while not QCReport.Eof do
+  begin
+    Worksheet.Rows[Format('%d:%d', [InsertRow, InsertRow])].Insert;
+
+    borderRange := Worksheet.Range[Format('A%d:P%d', [InsertRow, InsertRow])];
+    borderRange.Borders.LineStyle := 1;
+    borderRange.Borders.Weight := 2;
+
+
+    Worksheet.Cells[InsertRow, 3].Value := QCReport.FieldByName('DepMemo').AsString;
+    Worksheet.Cells[InsertRow, 4].Value := QCReport.FieldByName('DefectSource').AsString;
+    Worksheet.Cells[InsertRow, 5].Value := FormatDateTime('dd/mm/yyyy', QCReport.FieldByName('InputDate').AsDateTime);
+    Worksheet.Cells[InsertRow, 6].Value := QCReport.FieldByName('DDBH').AsString;
+    Worksheet.Cells[InsertRow, 7].Value := QCReport.FieldByName('XieMing').AsString;
+    Worksheet.Cells[InsertRow, 8].Value := QCReport.FieldByName('StyleNo').AsString;
+    Worksheet.Cells[InsertRow, 9].Value := QCReport.FieldByName('ColorCode').AsString;
+    Worksheet.Cells[InsertRow, 10].Value := 'whole shoe';
+    Worksheet.Cells[InsertRow, 11].Value := QCReport.FieldByName('TotalQty').AsString;
+    Worksheet.Cells[InsertRow, 12].Value := QCReport.FieldByName('VNSM2').AsString;
+    Worksheet.Cells[InsertRow, 16].Value := QCReport.FieldByName('RKNO').AsString;
+
+    Worksheet.Rows[InsertRow].AutoFit;
+
+    Inc(InsertRow);
+    QCReport.Next;
+  end;
+
+  Worksheet.Rows[Format('%d:%d', [InsertRow, InsertRow])].Delete;
+
+  //set header va loai file can in
+    Worksheet.PageSetup.PrintTitleRows := '$1:$4';
+    Worksheet.PageSetup.RightHeader := '&P / &N';
+    WorkBook.SaveAs(SaveFile);
+    ShowMessage('Duong dan Excel: ' + SaveFile);
+    eclApp.Visible := True;
+
+  eclApp := Unassigned;
+  WorkBook := Unassigned;
+  Worksheet := Unassigned;
   end;
 end;
 
@@ -1803,10 +2267,10 @@ end;
 procedure TInventory_BC.PC1Changing(Sender: TObject;
   var AllowChange: Boolean);
 begin
-      if PC1.ActivePageIndex=0 then
+      {if PC1.ActivePageIndex=0 then
           Panel1.Height:=81
       else
-          Panel1.Height:=50;
+          Panel1.Height:=50;}
 end;
 
 procedure TInventory_BC.UpdateKCRKS_BC(RKNO,Grade,DDBH,Size,DefectID,Carton_No,KCBH,Carton_No_old,KCBH_old,RorL:String;
@@ -2000,4 +2464,17 @@ begin
 
     end;
 end;
+procedure TInventory_BC.PC1Change(Sender: TObject);
+begin
+  if (PC1.ActivePage = ts2) or (PC1.ActivePage = ts3) then
+  begin
+    Label11.Visible := True;
+    DTP5.Visible := True;
+  end else
+  begin
+    Label11.Visible := False;
+    DTP5.Visible := False;
+  end;
+end;
+
 end.

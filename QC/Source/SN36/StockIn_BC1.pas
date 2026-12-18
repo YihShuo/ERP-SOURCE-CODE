@@ -316,7 +316,7 @@ begin
   DTP1.Date := Date - 3;
   DTP2.Date := Date;
   DTP3.Date := Date - 7;
-  DTP4.Date := Date + 1;
+  DTP4.Date := Date;
   PC1.ActivePageIndex := 0;
   BB1Click(Nil);
 end;
@@ -736,7 +736,7 @@ begin
   DBGridEh2.Columns[1].ButtonStyle := cbsAuto;
   DBGridEh2.Columns[2].ButtonStyle := cbsEllipsis;
   DBGridEh2.Columns[9].ButtonStyle := cbsAuto;
-  DBGridEh2.Columns[11].ButtonStyle := cbsAuto;
+  DBGridEh2.Columns[12].ButtonStyle := cbsAuto;
   //DBGridEh2.Columns[13].ButtonStyle := cbsAuto;
   BD5.Enabled := true;
   BD6.Enabled := true;
@@ -790,7 +790,7 @@ begin
   DBGridEh2.Columns[1].ButtonStyle := cbsAuto;
   DBGridEh2.Columns[2].ButtonStyle := cbsEllipsis;
   DBGridEh2.Columns[9].ButtonStyle := cbsAuto;
-  DBGridEh2.Columns[11].ButtonStyle := cbsAuto;
+  DBGridEh2.Columns[12].ButtonStyle := cbsAuto;
   //DBGridEh2.Columns[13].ButtonStyle := cbsAuto;
   BD5.Enabled := true;
   BD6.Enabled := true;
@@ -1161,6 +1161,152 @@ begin
 
   with QryPending do
   begin
+    Close;
+    SQL.Clear;
+    ParamCheck := False;
+    SQL.Add('WITH Combined_QCR AS (');
+    SQL.Add('    SELECT SCBH, GSBH, USERDATE, GXLB FROM QCR');
+    SQL.Add('    UNION ALL');
+    SQL.Add('    SELECT SCBH, GSBH, USERDATE, GXLB FROM QCR_RE');
+    SQL.Add('),');
+    SQL.Add('A AS (');
+    SQL.Add('    SELECT DISTINCT SCBH, GSBH');
+    SQL.Add('    FROM Combined_QCR');
+    SQL.Add('    WHERE GSBH = ''' + main.Edit2.Text + ''' ');
+    SQL.Add('      AND USERDATE >= ''' + FormatDateTime('yyyy/MM/dd', DTP3.Date) + ''' ');
+    SQL.Add('      AND USERDATE < ''' + FormatDateTime('yyyy/MM/dd', DTP4.Date + 1) + ''' ');
+    SQL.Add('      AND SCBH IS NOT NULL');
+    SQL.Add('      AND GXLB = ''A''');
+    SQL.Add('),');
+    SQL.Add('Combined_Data AS (');
+    SQL.Add('    SELECT');
+    SQL.Add('        qcr.SCBH,');
+    SQL.Add('        qcr.DepNO,');
+    SQL.Add('        qcr.GSBH,');
+    SQL.Add('        qcrd.YYBH,');
+    SQL.Add('        qcrd.CC,');
+    SQL.Add('        qcrd.Qty,');
+    SQL.Add('        qcrd.is_right');
+    SQL.Add('    FROM QCR qcr');
+    SQL.Add('    INNER JOIN QCRD qcrd ON qcr.ProNo = qcrd.ProNo');
+    SQL.Add('    WHERE qcrd.YYBH LIKE ''%[BC]''');
+    SQL.Add('');
+    SQL.Add('    UNION ALL');
+    SQL.Add('');
+    SQL.Add('    SELECT');
+    SQL.Add('        qcr.SCBH,');
+    SQL.Add('        qcr.DepNO,');
+    SQL.Add('        qcr.GSBH,');
+    SQL.Add('        qcrd.YYBH,');
+    SQL.Add('        qcrd.CC,');
+    SQL.Add('        qcrd.Qty,');
+    SQL.Add('        qcrd.is_right');
+    SQL.Add('    FROM QCR_RE qcr');
+    SQL.Add('    INNER JOIN QCRD_RE qcrd ON qcr.ProNo = qcrd.ProNo');
+    SQL.Add('    WHERE qcrd.YYBH LIKE ''%[BC]''');
+    SQL.Add('),');
+    SQL.Add('RK_BC AS (');
+    SQL.Add('    SELECT');
+    SQL.Add('        KCRKS_BC.DDBH,');
+    SQL.Add('        KCRK_BC.DepID,');
+    SQL.Add('        KCRK_BC.GSBH,');
+    SQL.Add('        KCRKS_BC.DefectID,');
+    SQL.Add('        KCRKS_BC.Grade,');
+    SQL.Add('        KCRKS_BC.RorL,');
+    SQL.Add('        CASE');
+    SQL.Add('            WHEN CHARINDEX(''.'', KCRKS_BC.Size) = 0 THEN KCRKS_BC.Size + ''.0''');
+    SQL.Add('            ELSE KCRKS_BC.Size');
+    SQL.Add('        END AS Size,');
+    SQL.Add('        SUM(CONVERT(NUMERIC(18,1), KCRKS_BC.Qty)) AS Qty');
+    SQL.Add('    FROM KCRKS_BC');
+    SQL.Add('    LEFT JOIN KCRK_BC ON KCRKS_BC.RKNO = KCRK_BC.RKNO');
+    SQL.Add('    WHERE DefectSource = ''Assembly Line'' ');
+    SQL.Add('    GROUP BY');
+    SQL.Add('        KCRKS_BC.DDBH,');
+    SQL.Add('        KCRK_BC.DepID,');
+    SQL.Add('        KCRK_BC.GSBH,');
+    SQL.Add('        KCRKS_BC.DefectID,');
+    SQL.Add('        KCRKS_BC.Grade,');
+    SQL.Add('        KCRKS_BC.RorL,');
+    SQL.Add('        CASE');
+    SQL.Add('            WHEN CHARINDEX(''.'', KCRKS_BC.Size) = 0 THEN KCRKS_BC.Size + ''.0''');
+    SQL.Add('            ELSE KCRKS_BC.Size');
+    SQL.Add('        END');
+    SQL.Add('),');
+    SQL.Add('Grouped_QC AS (');
+    SQL.Add('    SELECT');
+    SQL.Add('        cd.SCBH,');
+    SQL.Add('        cd.DepNO AS DepID,');
+    SQL.Add('        cd.GSBH,');
+    SQL.Add('        cd.YYBH AS DefectID,');
+    SQL.Add('        RIGHT(cd.YYBH, 1) AS Grade,');
+    SQL.Add('        SUBSTRING(cd.YYBH, 1, LEN(cd.YYBH) - 1) AS BaseDefectID,');
+    SQL.Add('        CASE');
+    SQL.Add('            WHEN CHARINDEX(''.'', cd.CC) = 0 THEN cd.CC + ''.0''');
+    SQL.Add('            ELSE cd.CC');
+    SQL.Add('        END AS Size,');
+    SQL.Add('        CASE');
+    SQL.Add('            WHEN RIGHT(cd.YYBH, 1) = ''B'' THEN ''L+R''');
+    SQL.Add('            WHEN cd.is_right = 1 THEN ''R''');
+    SQL.Add('            ELSE ''L''');
+    SQL.Add('        END AS RorL,');
+    SQL.Add('        CASE');
+    SQL.Add('            WHEN RIGHT(cd.YYBH, 1) = ''C'' THEN (SUM(CONVERT(NUMERIC(18,1), cd.Qty)) / 2)');
+    SQL.Add('            ELSE SUM(CONVERT(NUMERIC(18,1), cd.Qty))');
+    SQL.Add('        END AS Qty');
+    SQL.Add('    FROM A');
+    SQL.Add('    INNER JOIN Combined_Data cd ON A.SCBH = cd.SCBH AND A.GSBH = cd.GSBH');
+    SQL.Add('    WHERE cd.SCBH LIKE ''' + Trim(ddbh.Text) + '%'' ');
+    if Trim(Edit1.Text) <> '' then
+        SQL.Add('  AND cd.CC = ''' + Trim(Edit1.Text) + ''' ');
+    SQL.Add('    GROUP BY');
+    SQL.Add('        cd.SCBH,');
+    SQL.Add('        cd.DepNO,');
+    SQL.Add('        cd.GSBH,');
+    SQL.Add('        cd.YYBH,');
+    SQL.Add('        CASE');
+    SQL.Add('            WHEN CHARINDEX(''.'', cd.CC) = 0 THEN cd.CC + ''.0''');
+    SQL.Add('            ELSE cd.CC');
+    SQL.Add('        END,');
+    SQL.Add('        CASE');
+    SQL.Add('            WHEN RIGHT(cd.YYBH, 1) = ''B'' THEN ''L+R''');
+    SQL.Add('            WHEN cd.is_right = 1 THEN ''R''');
+    SQL.Add('            ELSE ''L''');
+    SQL.Add('        END');
+    SQL.Add(')');
+    SQL.Add('SELECT');
+    SQL.Add('    UPPER(qc.SCBH) AS SCBH,');
+    SQL.Add('    qc.DepID,');
+    SQL.Add('    qc.GSBH,');
+    SQL.Add('    qc.DefectID,');
+    SQL.Add('    qc.Grade,');
+    SQL.Add('    BDepartment.DepName,');
+    SQL.Add('    qc.Size,');
+    SQL.Add('    qc.RorL,');
+    SQL.Add('    qc.Qty,');
+    SQL.Add('    qc.Qty - ISNULL(rk.Qty, 0) AS RemainQty,');
+    SQL.Add('    CASE');
+    SQL.Add('        WHEN qc.Qty - ISNULL(rk.Qty, 0) > 0 THEN 0');
+    SQL.Add('        ELSE 1');
+    SQL.Add('    END AS YN,');
+    SQL.Add('    QCBLYY.VNSM2');
+    SQL.Add('FROM Grouped_QC qc');
+    SQL.Add('LEFT JOIN BDepartment ON BDepartment.ID = qc.DepID');
+    SQL.Add('LEFT JOIN RK_BC rk ON rk.DDBH = qc.SCBH');
+    SQL.Add('                  AND rk.DepID = qc.DepID');
+    SQL.Add('                  AND rk.GSBH = qc.GSBH');
+    SQL.Add('                  AND rk.DefectID = qc.BaseDefectID');
+    SQL.Add('                  AND rk.Grade = qc.Grade');
+    SQL.Add('                  AND rk.Size = qc.Size');
+    SQL.Add('                  AND rk.RorL = qc.RorL');
+    SQL.Add('INNER JOIN QCBLYY ON QCBLYY.YYBH = qc.DefectID');
+    SQL.Add('ORDER BY qc.DepID, qc.SCBH, qc.Size');
+    Open;
+  end;
+
+  //old sql 2
+  {with QryPending do
+  begin
     Active := false;
     ParamCheck := false;
     SQL.Clear;
@@ -1176,7 +1322,7 @@ begin
     SQL.Add('    FROM Combined_QCR');
     SQL.Add('    WHERE GSBH = ''' + main.Edit2.Text + ''' ');
     SQL.Add('      AND USERDATE >= ''' + FormatDateTime('yyyy/MM/dd', DTP3.Date) + ''' ');
-    SQL.Add('      AND USERDATE < ''' + FormatDateTime('yyyy/MM/dd', DTP4.Date) + ''' ');
+    SQL.Add('      AND USERDATE < ''' + FormatDateTime('yyyy/MM/dd', DTP4.Date + 1) + ''' ');
     SQL.Add('      AND SCBH IS NOT NULL');
     SQL.Add('      AND GXLB = ''A''');
     SQL.Add('),');
@@ -1267,9 +1413,9 @@ begin
     SQL.Add('    QCBLYY.VNSM2,');
     SQL.Add('    cd.CC,');
     SQL.Add('    cd.is_right');
-    SQL.Add('ORDER BY cd.DepNO;');
+    SQL.Add('ORDER BY cd.DepNO;');}
 
-    //old sql
+    //old sql 1
     {sql.add('SELECT qcr.SCBH,');
     sql.add('    qcr.DepNO as DepID,');
     sql.add('    qcr.GSBH,');
@@ -1303,12 +1449,12 @@ begin
     sql.add('    ,qcr.DepNO,BDepartment.DepName ');
     sql.add('    ,qcr.GSBH');
     sql.add('    ,qcrd.YYBH,RK_BC.Qty,QCBLYY.VNSM, qcrd.CC, is_right ');
-    sql.add('Order by DepNO');}
+    sql.add('Order by DepNO');
 
     //showmessage(SQL.Text);
     //funcobj.WriteErrorLog(sql.Text);
     Active := true;
-  end;
+  end;}
 end;
 
 procedure TStockIn_BC.DBGridEh3DblClick(Sender: TObject);
