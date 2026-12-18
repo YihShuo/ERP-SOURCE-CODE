@@ -136,7 +136,7 @@ begin
       QDelCarton.SQL.Add('WHERE RY = ''' + Query1.FieldByName('RY').AsString + '''');
       QDelCarton.SQL.Add('AND CAST(Date AS date) = CAST(''' +
         FormatDateTime('yyyy/MM/dd', Query1.FieldByName('Date').AsDateTime) + ''' AS date)');
-      QDelCarton.SQL.Add('AND Container = ''' + Query1.FieldByName('Container').AsString + '''');
+      //QDelCarton.SQL.Add('AND Container = ''' + Query1.FieldByName('Container').AsString + '''');
       QDelCarton.ExecSQL;
 
       Query1.Next;
@@ -152,7 +152,6 @@ begin
 
       if (Remark <> '') and (Pos('-', Remark) > 0) then
       begin
-
         //====================================================
         // Chuan bi INSERT
         //====================================================
@@ -253,23 +252,6 @@ begin
         QCarton.UnPrepare;
       end else
       begin
-        //====================================================
-        // Xoa du lieu cu
-        //====================================================
-        QDelCarton.Close;
-        QDelCarton.SQL.Clear;
-        QDelCarton.SQL.Add('DELETE FROM ShippingPlanCarton');
-        QDelCarton.SQL.Add('WHERE RY = ''' + Query1.FieldByName('RY').AsString + '''');
-        QDelCarton.SQL.Add('AND CAST(Date AS date) = CAST(''' + FormatDateTime('yyyy/MM/dd', Query1.FieldByName('Date').AsDateTime) + ''' AS date)');
-        QDelCarton.SQL.Add('AND Container = ''' + Query1.FieldByName('Container').AsString + '''');
-
-        {if Query1.FieldByName('Con_No').IsNull then
-          QDelCarton.SQL.Add('AND Con_No = '''' ')
-        else
-          QDelCarton.SQL.Add('AND Con_No = ''' + Query1.FieldByName('Con_No').AsString + ''' ');}
-
-        QDelCarton.ExecSQL;
-
         //====================================================
         // Chuan bi INSERT
         //====================================================

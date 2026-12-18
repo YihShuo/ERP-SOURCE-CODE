@@ -151,7 +151,7 @@ object WeeklyShippingPlan: TWeeklyShippingPlan
         EditButtons = <>
         FieldName = 'PO'
         Footers = <>
-        Width = 100
+        Width = 80
       end
       item
         EditButtons = <>
@@ -173,7 +173,7 @@ object WeeklyShippingPlan: TWeeklyShippingPlan
         Footer.DisplayFormat = '###,###,##0'
         Footer.ValueType = fvtSum
         Footers = <>
-        Width = 60
+        Width = 50
       end
       item
         EditButtons = <>
@@ -181,7 +181,7 @@ object WeeklyShippingPlan: TWeeklyShippingPlan
         Footer.DisplayFormat = '###,###,##0'
         Footer.ValueType = fvtSum
         Footers = <>
-        Width = 60
+        Width = 50
       end
       item
         DisplayFormat = '#0.000'
@@ -190,10 +190,23 @@ object WeeklyShippingPlan: TWeeklyShippingPlan
         Footer.DisplayFormat = '###,###,##0.000'
         Footer.ValueType = fvtSum
         Footers = <>
+        Width = 50
       end
       item
         EditButtons = <>
         FieldName = 'Country'
+        Footers = <>
+        Width = 100
+      end
+      item
+        EditButtons = <>
+        FieldName = 'PlateID'
+        Footers = <>
+        Width = 70
+      end
+      item
+        EditButtons = <>
+        FieldName = 'Con_No'
         Footers = <>
         Width = 100
       end
@@ -219,16 +232,6 @@ object WeeklyShippingPlan: TWeeklyShippingPlan
         Footers = <>
         Title.Caption = 'User Date'
         Width = 80
-      end
-      item
-        EditButtons = <>
-        FieldName = 'Con_No'
-        Footers = <>
-      end
-      item
-        EditButtons = <>
-        FieldName = 'PlateID'
-        Footers = <>
       end>
   end
   object Panel10: TPanel
