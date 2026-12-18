@@ -2117,6 +2117,7 @@ object StockIn_BC: TStockIn_BC
     Top = 424
   end
   object QryPending: TQuery
+    AfterOpen = QryPendingAfterOpen
     DatabaseName = 'DB'
     SQL.Strings = (
       'SELECT qcr.SCBH,'

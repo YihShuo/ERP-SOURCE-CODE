@@ -213,6 +213,7 @@ type
     procedure Button3Click(Sender: TObject);
     procedure Button4Click(Sender: TObject);
     procedure QKCRKAfterOpen(DataSet: TDataSet);
+    procedure QryPendingAfterOpen(DataSet: TDataSet);
   private
     { Private declarations }
   public
@@ -1810,6 +1811,13 @@ procedure TStockIn_BC.QKCRKAfterOpen(DataSet: TDataSet);
 begin                 
   BB2.Enabled := true;
   BB4.Enabled := true;
+end;
+
+procedure TStockIn_BC.QryPendingAfterOpen(DataSet: TDataSet);
+begin
+  //Loc bo nhung record co RemainQty <= 0
+  {QryPending.Filter := 'RemainQty > 0';
+  QryPending.Filtered := True;}
 end;
 
 end.

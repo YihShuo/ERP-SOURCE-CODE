@@ -213,6 +213,7 @@ type
     procedure Button3Click(Sender: TObject);
     procedure Button4Click(Sender: TObject);
     procedure QKCRKAfterOpen(DataSet: TDataSet);
+    procedure QryPendingAfterOpen(DataSet: TDataSet);
   private
     { Private declarations }
   public
@@ -1220,7 +1221,7 @@ begin
     SQL.Add('        SUM(CONVERT(NUMERIC(18,1), KCRKS_BC.Qty)) AS Qty');
     SQL.Add('    FROM KCRKS_BC');
     SQL.Add('    LEFT JOIN KCRK_BC ON KCRKS_BC.RKNO = KCRK_BC.RKNO');
-    SQL.Add('    WHERE DefectSource = ''Assembly Line'');
+    SQL.Add('    WHERE DefectSource = ''Assembly Line'' ');
     SQL.Add('    GROUP BY');
     SQL.Add('        KCRKS_BC.DDBH,');
     SQL.Add('        KCRK_BC.DepID,');
@@ -1810,6 +1811,14 @@ procedure TStockIn_BC.QKCRKAfterOpen(DataSet: TDataSet);
 begin                 
   BB2.Enabled := true;
   BB4.Enabled := true;
+end;
+
+procedure TStockIn_BC.QryPendingAfterOpen(DataSet: TDataSet);
+begin
+  //Loc bo nhung record co RemainQty <= 0
+  {QryPending.Filtered := False;
+  QryPending.Filter := 'RemainQty > 0';
+  QryPending.Filtered := True;}
 end;
 
 end.
